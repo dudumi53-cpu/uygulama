@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized portal administrator account marker.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Administrator email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "PortalSettings": {
+      "title": "PortalSettings",
+      "description": "Global display settings for the classroom portal.",
+      "type": "object",
+      "properties": {
+        "hideSurnames": {
+          "type": "boolean",
+          "description": "Whether student surnames are masked in the UI."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the administrator who manages settings."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last settings update."
+        }
+      },
+      "required": ["hideSurnames", "ownerId", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student entry for the weekly attendance and homework tracking table (display names with optional masked surname).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Student display name."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Display sort order."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who created this record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["name", "order", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Weekly attendance status (Mon-Fri) for a single student.",
+      "type": "object",
+      "properties": {
+        "weekKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date of the week Monday."
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced student document ID."
+        },
+        "mon": { "type": "string", "enum": ["", "present", "absent", "excused"] },
+        "tue": { "type": "string", "enum": ["", "present", "absent", "excused"] },
+        "wed": { "type": "string", "enum": ["", "present", "absent", "excused"] },
+        "thu": { "type": "string", "enum": ["", "present", "absent", "excused"] },
+        "fri": { "type": "string", "enum": ["", "present", "absent", "excused"] },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weekKey", "studentId", "mon", "tue", "wed", "thu", "fri", "ownerId", "updatedAt"]
+    },
+    "HomeworkTrackRecord": {
+      "title": "HomeworkTrackRecord",
+      "description": "Weekly homework completion status (Mon-Fri) for a single student.",
+      "type": "object",
+      "properties": {
+        "weekKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mon": { "type": "string", "enum": ["", "done", "partial", "missing"] },
+        "tue": { "type": "string", "enum": ["", "done", "partial", "missing"] },
+        "wed": { "type": "string", "enum": ["", "done", "partial", "missing"] },
+        "thu": { "type": "string", "enum": ["", "done", "partial", "missing"] },
+        "fri": { "type": "string", "enum": ["", "done", "partial", "missing"] },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weekKey", "studentId", "mon", "tue", "wed", "thu", "fri", "ownerId", "updatedAt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Educational game link displayed in the left sidebar.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "url": { "type": "string", "minLength": 8, "maxLength": 300, "pattern": "^https?://.+" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Weekly homework assignment with due date and time for Google Calendar integration.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 800 },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "dueTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-9]{2}:[0-9]{2}$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "description", "dueDate", "dueTime", "ownerId", "createdAt", "updatedAt"]
+    },
+    "PickerStudent": {
+      "title": "PickerStudent",
+      "description": "Student entry for the hand-raising random speaker picker (Söz Hakkı).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "handUp": { "type": "boolean" },
+        "called": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "handUp", "called", "ownerId", "createdAt", "updatedAt"]
+    },
+    "LessonPlan": {
+      "title": "LessonPlan",
+      "description": "Weekly lesson plan entry with optional small file attachment.",
+      "type": "object",
+      "properties": {
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "day": { "type": "string", "enum": ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Tüm Hafta"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "objectives": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "fileName": { "type": "string", "maxLength": 150 },
+        "fileType": { "type": "string", "maxLength": 100 },
+        "fileData": { "type": "string", "maxLength": 500000 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weekLabel", "day", "subject", "objectives", "description", "fileName", "fileType", "fileData", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Resource": {
+      "title": "Resource",
+      "description": "Shared classroom resource link, teacher note, or announcement message.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["resource", "note", "message"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "url": { "type": "string", "maxLength": 300 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "pinned": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "content", "url", "date", "pinned", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted administrator marker documents. Managed outside client SDK."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PortalSettings" },
+      "description": "Publicly readable classroom display settings, writable only by verified admin."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Publicly readable tracking student list (no PII), writable only by verified admin."
+    },
+    "/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Weekly attendance status rows, readable by visitors and writable only by verified admin."
+    },
+    "/homeworkTrackRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/HomeworkTrackRecord" },
+      "description": "Weekly homework completion rows, readable by visitors and writable only by verified admin."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/Game" },
+      "description": "Educational game links shown in the left sidebar."
+    },
+    "/homeworks/{homeworkId}": {
+      "schema": { "$ref": "#/entities/Homework" },
+      "description": "Weekly homework assignments with Google Calendar export metadata."
+    },
+    "/pickerStudents/{pickerStudentId}": {
+      "schema": { "$ref": "#/entities/PickerStudent" },
+      "description": "Hand-raising random speaker picker roster (Söz Hakkı)."
+    },
+    "/lessonPlans/{planId}": {
+      "schema": { "$ref": "#/entities/LessonPlan" },
+      "description": "Weekly lesson plans and optional attached files."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/Resource" },
+      "description": "Classroom resources, notes, and pinned announcements."
+    }
+  }
+}

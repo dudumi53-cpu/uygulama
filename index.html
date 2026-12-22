@@ -1,0 +1,4161 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burak Turgut Öğretmen Portalı</title>
+  <meta name="description" content="Öğrenci takibi, haftalık ödevler, Google Takvim entegrasyonu, söz hakkı seçici, ders planları, kaynaklar ve oyun alanı içeren HTML sınıf portalı." />
+  <meta property="og:title" content="Burak Turgut Öğretmen Portalı" />
+  <meta property="og:description" content="Öğrenci takibi, haftalık ödevler, Google Takvim entegrasyonu, söz hakkı seçici, ders planları, kaynaklar ve oyun alanı." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-muted: #f0eee8;
+      --surface-hover: #eae7df;
+      --border: #e2dfd6;
+      --border-strong: #cbc6b8;
+      --text: #1c1b18;
+      --text-secondary: #565249;
+      --text-muted: #757064;
+      --accent: #c8102e;
+      --accent-dark: #9f0c24;
+      --accent-soft: #fbecef;
+      --ok: #15803d;
+      --ok-soft: #e9f7ee;
+      --warn: #b45309;
+      --warn-soft: #fef3e2;
+      --danger: #b91c1c;
+      --danger-soft: #fdecec;
+      --info: #1d4ed8;
+      --info-soft: #eaf1fe;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.05);
+      --shadow-md: 0 8px 24px rgba(28, 27, 24, 0.07);
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --flag-red: #e30a17;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 241, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .topbar-link {
+      background: none;
+      border: none;
+      padding: 6px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .topbar-link:hover {
+      color: var(--text);
+    }
+
+    .topbar-link.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, color 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-dark {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #2f2d28;
+      border-color: #2f2d28;
+    }
+
+    .btn-danger {
+      background: var(--surface);
+      border-color: #efc5c5;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: #e6a0a0;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      min-height: 34px;
+      font-size: 12.5px;
+    }
+
+    .btn-icon {
+      padding: 6px;
+      min-height: 32px;
+      min-width: 32px;
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Main 3-Column Shell */
+    .portal-shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr) 296px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    /* Panel / Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .panel-tight {
+      padding: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .panel-subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Waving Turkish Flag Hero */
+    .hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .flag-showcase {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      padding: 6px 0 4px;
+    }
+
+    .flag-pole {
+      width: 6px;
+      height: 112px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #5f5b52 0%, #c8c2b4 45%, #524e46 100%);
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .flag-pole::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: -3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5d68a, #b4862d 70%, #7d5c18 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .flag-cloth {
+      position: relative;
+      width: 144px;
+      height: 96px;
+      display: flex;
+      overflow: hidden;
+      border-radius: 0 3px 3px 0;
+      box-shadow: 0 8px 18px rgba(28, 27, 24, 0.14);
+      transform-origin: left center;
+    }
+
+    .flag-slice {
+      position: relative;
+      width: 10px;
+      height: 96px;
+      margin-right: -1px;
+      overflow: hidden;
+      flex-shrink: 0;
+      will-change: transform, filter;
+      animation: flagWave 2.8s ease-in-out infinite;
+    }
+
+    .flag-slice svg {
+      position: absolute;
+      top: 0;
+      width: 144px;
+      height: 96px;
+      display: block;
+    }
+
+    .flag-slice::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(0,0,0,0.08));
+      opacity: 0;
+      animation: flagSheen 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes flagWave {
+      0%, 100% { transform: translateY(-2.4px) skewY(-1.6deg); }
+      50% { transform: translateY(2.4px) skewY(1.6deg); }
+    }
+
+    @keyframes flagSheen {
+      0%, 100% { opacity: 0.05; }
+      50% { opacity: 0.55; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flag-slice,
+      .flag-slice::after {
+        animation: none !important;
+      }
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Sidebar Navigation */
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      min-height: 42px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-item-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-count {
+      color: var(--accent-dark);
+    }
+
+    /* Game Zone */
+    .game-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .game-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .game-item:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .game-link {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .game-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .game-url {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Right Sidebar Clock */
+    .clock-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .analog-clock-wrap {
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .digital-time {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .digital-date {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Quote Panel */
+    .quote-text {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .quote-author {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .quote-source {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Forms */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input:hover,
+    .select:hover,
+    .textarea:hover {
+      border-color: var(--border-strong);
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .summary-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      text-align: left;
+    }
+
+    .summary-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .summary-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Segmented Tabs */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: #faf9f6;
+    }
+
+    .day-header {
+      text-align: center;
+    }
+
+    .day-cell {
+      text-align: center;
+    }
+
+    .status-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .status-btn.readonly {
+      cursor: default;
+    }
+
+    .status-btn:not(.readonly):hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .status-present, .status-done {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: #c7e8d2;
+    }
+
+    .status-absent, .status-missing {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #f3c8c8;
+    }
+
+    .status-excused, .status-partial {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #f5dbb3;
+    }
+
+    .status-none {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    /* Section toolbar */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 0 8px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* List Cards */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .entry-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .entry-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* Söz Hakkı Picker */
+    .picker-spotlight {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #ffffff 0%, #f9f7f2 100%);
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .picker-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .picker-selected {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: -0.02em;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .student-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .student-tile:hover {
+      border-color: var(--border-strong);
+      background: #faf9f6;
+    }
+
+    .student-tile.hand-up {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .student-tile.called {
+      opacity: 0.58;
+      background: var(--surface-muted);
+    }
+
+    .student-tile.highlight {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      transform: scale(1.03);
+    }
+
+    .student-tile.highlight .tile-state {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tile-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-state {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .student-tile.hand-up .tile-state {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    /* Notice / Inline Box */
+    .notice {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .notice-admin {
+      background: var(--ok-soft);
+      border-color: #c7e8d2;
+      color: var(--ok);
+    }
+
+    .notice-warn {
+      background: var(--warn-soft);
+      border-color: #f5dbb3;
+      color: var(--warn);
+    }
+
+    .notice-error {
+      background: var(--danger-soft);
+      border-color: #f3c8c8;
+      color: var(--danger);
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: var(--text);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.2s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    /* Empty state */
+    .empty-state {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Admin Drawer Helper */
+    .admin-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .footer {
+      max-width: 1480px;
+      margin: 8px auto 28px;
+      padding: 16px 24px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .portal-shell {
+        grid-template-columns: 248px minmax(0, 1fr);
+      }
+      .sidebar-right {
+        position: static;
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 980px) {
+      .topbar-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .portal-shell {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+        gap: 16px;
+      }
+      .sidebar-left {
+        position: static;
+        order: 2;
+      }
+      .sidebar-left.menu-closed .nav-panel-body {
+        display: none;
+      }
+      .center-stage {
+        order: 1;
+      }
+      .sidebar-right {
+        order: 3;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .picker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .brand {
+        font-size: 17px;
+      }
+      .hero-banner {
+        padding: 20px 16px;
+      }
+      .panel {
+        padding: 16px;
+      }
+    }
+
+    /* Print */
+    @media print {
+      .topbar, .sidebar-left, .sidebar-right, .footer, .toast-region, .no-print {
+        display: none !important;
+      }
+      .portal-shell {
+        display: block;
+        padding: 0;
+      }
+      body {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Burak Turgut Öğretmen Portalı Ana Sayfa">
+        Burak Turgut
+      </button>
+
+      <nav class="topbar-nav" aria-label="Üst Menü">
+        <button type="button" class="topbar-link" data-nav="overview">Genel Bakış</button>
+        <button type="button" class="topbar-link" data-nav="tracking">Haftalık Takip</button>
+        <button type="button" class="topbar-link" data-nav="homework">Ödevler</button>
+        <button type="button" class="topbar-link" data-nav="picker">Söz Hakkı</button>
+        <button type="button" class="topbar-link" data-nav="plans">Ders Planları</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="topAdminBtn" data-nav="admin">
+          Yönetici Girişi
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü aç veya kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-shell">
+    <!-- Left Sidebar: Menu + Game Zone -->
+    <aside class="sidebar-left menu-closed" id="sidebarLeft" aria-label="Sol Menü ve Oyun Alanı">
+      <section class="panel panel-tight">
+        <div class="panel-header" style="margin-bottom:8px;">
+          <h2 class="panel-title">Portal Menüsü</h2>
+          <span class="nav-count" id="modeBadgeText">Öğrenci</span>
+        </div>
+        <div class="nav-panel-body">
+          <nav class="side-nav" id="sideNav" aria-label="Bölümler">
+            <button type="button" class="nav-item" data-nav="overview">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+                <span class="nav-item-label">Genel Bakış</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item" data-nav="tracking">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+                <span class="nav-item-label">Haftalık Takip</span>
+              </span>
+              <span class="nav-count" id="navCountStudents">10</span>
+            </button>
+            <button type="button" class="nav-item" data-nav="homework">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
+                <span class="nav-item-label">Ödevler &amp; Takvim</span>
+              </span>
+              <span class="nav-count" id="navCountHomework">0</span>
+            </button>
+            <button type="button" class="nav-item" data-nav="picker">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                <span class="nav-item-label">Söz Hakkı</span>
+              </span>
+              <span class="nav-count" id="navCountPicker">20</span>
+            </button>
+            <button type="button" class="nav-item" data-nav="plans">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span class="nav-item-label">Ders Planları</span>
+              </span>
+              <span class="nav-count" id="navCountPlans">0</span>
+            </button>
+            <button type="button" class="nav-item" data-nav="resources">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+                <span class="nav-item-label">Kaynaklar &amp; Notlar</span>
+              </span>
+              <span class="nav-count" id="navCountResources">0</span>
+            </button>
+            <div class="divider" style="margin:6px 0;"></div>
+            <button type="button" class="nav-item" data-nav="admin">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span class="nav-item-label">Yönetici Girişi</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Left Game Zone -->
+      <section class="panel panel-tight" aria-label="Oyun Alanım">
+        <div class="panel-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="panel-title">Oyun Alanım</h2>
+            <p class="panel-subtitle">Eğitici oyun bağlantıları</p>
+          </div>
+          <span class="nav-count" id="gamesCountLabel">0</span>
+        </div>
+
+        <div id="gamesList" class="game-list"></div>
+
+        <div id="gameAdminFormWrap" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <form id="addGameForm" class="form-stack">
+            <div class="field">
+              <label for="gameTitleInput">Oyun Adı</label>
+              <input id="gameTitleInput" class="input" type="text" placeholder="Örn. Kelime Avı" maxlength="60" required />
+            </div>
+            <div class="field">
+              <label for="gameUrlInput">Oyun Linki</label>
+              <input id="gameUrlInput" class="input" type="url" placeholder="https://..." maxlength="300" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">
+              Oyun Ekle
+            </button>
+          </form>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Main Stage -->
+    <div class="center-stage">
+      <!-- Waving Turkish Flag & Portal Title -->
+      <section class="hero-banner" aria-label="Portal Başlığı ve Türk Bayrağı">
+        <div class="flag-showcase" aria-hidden="true">
+          <div class="flag-pole"></div>
+          <div class="flag-cloth" id="turkishFlagCloth"></div>
+        </div>
+        <div>
+          <h1 class="hero-title">Burak Turgut Öğretmen Portalı</h1>
+          <p class="hero-subtitle">Haftalık öğrenci takibi, ödev takvimi, ders planları, söz hakkı seçici ve sınıf kaynakları tek ekranda.</p>
+        </div>
+        <div class="hero-meta">
+          <span id="heroDateText">Sınıf Portalı</span>
+          <span aria-hidden="true">·</span>
+          <span id="heroRoleText">Öğrenci Görüntüleme Modu</span>
+        </div>
+      </section>
+
+      <!-- Active View Container -->
+      <section id="mainContent" aria-live="polite"></section>
+    </div>
+
+    <!-- Right Sidebar: Clock + Turkish Author Quotes -->
+    <aside class="sidebar-right" aria-label="Saat ve Günün Sözü">
+      <section class="panel clock-panel" aria-label="Canlı Saat">
+        <div class="analog-clock-wrap">
+          <svg width="144" height="144" viewBox="0 0 144 144" aria-label="Analog saat">
+            <circle cx="72" cy="72" r="68" fill="#faf9f5" stroke="#d9d5ca" stroke-width="2" />
+            <circle cx="72" cy="72" r="60" fill="none" stroke="#ece9e1" stroke-width="1" />
+            <g id="clockTicks"></g>
+            <line id="hourHand" x1="72" y1="72" x2="72" y2="38" stroke="#1c1b18" stroke-width="4" stroke-linecap="round" />
+            <line id="minuteHand" x1="72" y1="72" x2="72" y2="26" stroke="#1c1b18" stroke-width="2.6" stroke-linecap="round" />
+            <line id="secondHand" x1="72" y1="78" x2="72" y2="22" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="72" cy="72" r="4" fill="#c8102e" />
+            <circle cx="72" cy="72" r="1.5" fill="#ffffff" />
+          </svg>
+        </div>
+        <div>
+          <div class="digital-time" id="digitalTime">00:00:00</div>
+          <div class="digital-date" id="digitalDate">Yükleniyor...</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Türk Yazarlarından Alıntı">
+        <div class="panel-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="panel-title">Edebiyattan Alıntı</h2>
+            <p class="panel-subtitle">Her yenilemede değişir</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-icon" id="nextQuoteBtn" title="Yeni alıntı göster" aria-label="Yeni alıntı göster">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+        <blockquote style="margin:0;">
+          <p class="quote-text" id="quoteText"></p>
+          <footer class="quote-author" id="quoteAuthor"></footer>
+          <div class="quote-source" id="quoteSource"></div>
+        </blockquote>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Burak Turgut Öğretmen Portalı · Sınıf içi eğitim materyalleri ve takip sistemi</span>
+    <span id="footerStorageInfo">Veriler tarayıcı hafızasında güvenle saklanır</span>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'burak_turgut_portal_v1';
+      var ADMIN_SESSION_KEY = 'burak_turgut_admin_session_v1';
+      var ADMIN_USER = 'burak';
+      var ADMIN_PASS = '123456';
+      var MAX_FILE_BYTES = 350 * 1024; // 350 KB localStorage safe guard
+
+      var TURKISH_QUOTES = [
+        { text: "Bütün ümidim gençliktedir.", author: "Mustafa Kemal Atatürk", source: "Nutuk" },
+        { text: "Hayatta en hakiki mürşit ilimdir, fendir.", author: "Mustafa Kemal Atatürk", source: "Samsun Konuşması, 1924" },
+        { text: "Bir kitabı okurken geçen iki saat, ömrümün en güzel saatleridir.", author: "Sabahattin Ali", source: "Kürk Mantolu Madonna" },
+        { text: "Dünyanın en güzel duygusu, bir insanın senin yüzünden gülümsemesidir.", author: "Sabahattin Ali", source: "İçimizdeki Şeytan" },
+        { text: "Okumak, başka insanların tecrübelerini kendi hayatına katmaktır.", author: "Cemil Meriç", source: "Bu Ülke" },
+        { text: "İnsan, okuduğu kadar değil, anladığı kadar büyür.", author: "İlber Ortaylı", source: "Bir Ömür Nasıl Yaşanır" },
+        { text: "Bir gün bir kitap okudum ve bütün hayatım değişti.", author: "Orhan Pamuk", source: "Yeni Hayat" },
+        { text: "En büyük savaş, cehalete karşı yapılan savaştır.", author: "Mustafa Kemal Atatürk", source: "Eğitim Sözleri" },
+        { text: "Sevelim, sevilelim; dünya kimseye kalmaz.", author: "Yunus Emre", source: "Divan" },
+        { text: "İlim ilim bilmektir, ilim kendin bilmektir.", author: "Yunus Emre", source: "Divan" },
+        { text: "Ne kadar bilirsen bil, söylediklerin karşındakinin anlayabileceği kadardır.", author: "Mevlânâ Celâleddîn-i Rûmî", source: "Mesnevi" },
+        { text: "İnsan, insanı sevdiği ölçüde insandır.", author: "Yaşar Kemal", source: "İnce Memed" },
+        { text: "Her şeyi bilemezsin, ama öğrenebilirsin.", author: "Nâzım Hikmet", source: "Mektuplar" },
+        { text: "Yaşamak bir ağaç gibi tek ve hür ve bir orman gibi kardeşçesine.", author: "Nâzım Hikmet", source: "Davet" },
+        { text: "Zaman, insana her şeyi değil, sabretmeyi öğretir.", author: "Ahmet Hamdi Tanpınar", source: "Huzur" },
+        { text: "Geçmişini bilmeyen toplumlar, geleceğini inşa edemez.", author: "Ahmet Hamdi Tanpınar", source: "Beş Şehir" },
+        { text: "Asıl zenginlik, biriktirdiğin değil, paylaştığın bilgidir.", author: "Reşat Nuri Güntekin", source: "Çalıkuşu" },
+        { text: "Bir milletin büyüklüğü, eğitime verdiği değerle ölçülür.", author: "Halide Edib Adıvar", source: "Mor Salkımlı Ev" },
+        { text: "İyi kitaplar, sessiz öğretmenlerdir.", author: "Peyami Safa", source: "Fatih-Harbiye" },
+        { text: "Doğruluk, insanın kendine karşı olan en büyük saygısıdır.", author: "Oğuz Atay", source: "Tutunamayanlar" },
+        { text: "Güzel günler görmek için önce güzel insanlar yetiştirmek gerekir.", author: "Sait Faik Abasıyanık", source: "Alemdağ'da Var Bir Yılan" },
+        { text: "Bizi ayakta tutan şey, yarınlara dair beslediğimiz umuttur.", author: "Tarık Buğra", source: "Küçük Ağa" },
+        { text: "Söz ola kese savaşı, söz ola bitire başı.", author: "Yunus Emre", source: "Divan" },
+        { text: "Dünyada her şeye değer biçilebilir, ama öğretmenin eserine değer biçilemez.", author: "Sokrates / Eğitim Geleneği", source: "Eğitim Alıntısı" },
+        { text: "Öyle bir hayat yaşa ki, seni tanıyanlar iyiliği hatırlasın.", author: "Cahit Sıtkı Tarancı", source: "Mektuplar" }
+      ];
+
+      var DAYS = [
+        { key: 'mon', label: 'Pzt' },
+        { key: 'tue', label: 'Sal' },
+        { key: 'wed', label: 'Çar' },
+        { key: 'thu', label: 'Per' },
+        { key: 'fri', label: 'Cum' }
+      ];
+
+      var MONTHS_TR = [
+        'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+        'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+      ];
+
+      var WEEKDAYS_TR = [
+        'Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'
+      ];
+
+      function getMondayIso(dateObj) {
+        var d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        var day = d.getDay();
+        var diff = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diff);
+        return formatDateIso(d);
+      }
+
+      function formatDateIso(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function parseIsoDate(iso) {
+        var parts = String(iso).split('-');
+        if (parts.length !== 3) return new Date();
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function formatTurkishDate(iso) {
+        var d = parseIsoDate(iso);
+        return d.getDate() + ' ' + MONTHS_TR[d.getMonth()] + ' ' + d.getFullYear();
+      }
+
+      function formatWeekRange(mondayIso) {
+        var mon = parseIsoDate(mondayIso);
+        var fri = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 4);
+        if (mon.getMonth() === fri.getMonth()) {
+          return mon.getDate() + ' – ' + fri.getDate() + ' ' + MONTHS_TR[fri.getMonth()] + ' ' + fri.getFullYear();
+        }
+        return mon.getDate() + ' ' + MONTHS_TR[mon.getMonth()] + ' – ' + fri.getDate() + ' ' + MONTHS_TR[fri.getMonth()] + ' ' + fri.getFullYear();
+      }
+
+      function addDaysIso(iso, delta) {
+        var d = parseIsoDate(iso);
+        d.setDate(d.getDate() + delta);
+        return formatDateIso(d);
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeUrl(url) {
+        var raw = String(url || '').trim();
+        if (!raw) return '';
+        if (/^(javascript|data|vbscript|file):/i.test(raw)) return '';
+        if (!/^https?:\/\//i.test(raw)) {
+          raw = 'https://' + raw;
+        }
+        try {
+          var parsed = new URL(raw);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            return parsed.href;
+          }
+          return '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function maskSurname(fullName, shouldMask) {
+        var parts = String(fullName || '').trim().split(/\s+/);
+        if (parts.length < 2) return parts[0] || 'Öğrenci';
+        var first = parts.slice(0, -1).join(' ');
+        var last = parts[parts.length - 1];
+        if (!shouldMask) return first + ' ' + last;
+        return first + ' ' + last.charAt(0).toUpperCase() + '.';
+      }
+
+      function buildDefaultData() {
+        var currentMon = getMondayIso(new Date());
+        var due1 = addDaysIso(currentMon, 2);
+        var due2 = addDaysIso(currentMon, 4);
+
+        var initialAttendance = {};
+        var initialHomeworkTrack = {};
+        var students = [
+          { id: 's1', name: 'Ahmet Kaya' },
+          { id: 's2', name: 'Zeynep Yılmaz' },
+          { id: 's3', name: 'Mehmet Demir' },
+          { id: 's4', name: 'Elif Şahin' },
+          { id: 's5', name: 'Mustafa Aydın' },
+          { id: 's6', name: 'Defne Çelik' },
+          { id: 's7', name: 'Kerem Özdemir' },
+          { id: 's8', name: 'Ecrin Balcı' },
+          { id: 's9', name: 'Yusuf Taş' },
+          { id: 's10', name: 'Nehir Arslan' }
+        ];
+
+        initialAttendance[currentMon] = {
+          s1: { mon: 'present', tue: 'present', wed: 'present', thu: '', fri: '' },
+          s2: { mon: 'present', tue: 'present', wed: 'excused', thu: '', fri: '' },
+          s3: { mon: 'present', tue: 'absent', wed: 'present', thu: '', fri: '' },
+          s4: { mon: 'present', tue: 'present', wed: 'present', thu: '', fri: '' },
+          s5: { mon: 'excused', tue: 'present', wed: 'present', thu: '', fri: '' },
+          s6: { mon: 'present', tue: 'present', wed: 'present', thu: '', fri: '' },
+          s7: { mon: 'present', tue: 'present', wed: 'absent', thu: '', fri: '' },
+          s8: { mon: 'present', tue: 'present', wed: 'present', thu: '', fri: '' },
+          s9: { mon: 'absent', tue: 'present', wed: 'present', thu: '', fri: '' },
+          s10: { mon: 'present', tue: 'present', wed: 'present', thu: '', fri: '' }
+        };
+
+        initialHomeworkTrack[currentMon] = {
+          s1: { mon: 'done', tue: 'done', wed: 'done', thu: '', fri: '' },
+          s2: { mon: 'done', tue: 'partial', wed: 'done', thu: '', fri: '' },
+          s3: { mon: 'done', tue: 'missing', wed: 'done', thu: '', fri: '' },
+          s4: { mon: 'done', tue: 'done', wed: 'done', thu: '', fri: '' },
+          s5: { mon: 'partial', tue: 'done', wed: 'done', thu: '', fri: '' },
+          s6: { mon: 'done', tue: 'done', wed: 'partial', thu: '', fri: '' },
+          s7: { mon: 'done', tue: 'done', wed: 'missing', thu: '', fri: '' },
+          s8: { mon: 'done', tue: 'done', wed: 'done', thu: '', fri: '' },
+          s9: { mon: 'missing', tue: 'partial', wed: 'done', thu: '', fri: '' },
+          s10: { mon: 'done', tue: 'done', wed: 'done', thu: '', fri: '' }
+        };
+
+        var pickerStudents = [
+          { id: 'p1', name: 'Emir Aksoy', handUp: true, called: false },
+          { id: 'p2', name: 'Azra Koç', handUp: false, called: false },
+          { id: 'p3', name: 'Ege Türkmen', handUp: true, called: false },
+          { id: 'p4', name: 'Miray Çetin', handUp: false, called: false },
+          { id: 'p5', name: 'Çınar Yıldız', handUp: true, called: false },
+          { id: 'p6', name: 'Lina Sarı', handUp: false, called: false },
+          { id: 'p7', name: 'Rüzgar Doğan', handUp: false, called: false },
+          { id: 'p8', name: 'Asya Mutlu', handUp: true, called: false },
+          { id: 'p9', name: 'Aras Özer', handUp: false, called: false },
+          { id: 'p10', name: 'Hira Bulut', handUp: true, called: false },
+          { id: 'p11', name: 'Doruk Eren', handUp: false, called: false },
+          { id: 'p12', name: 'Masal Nurlu', handUp: false, called: false },
+          { id: 'p13', name: 'Kuzey Polat', handUp: true, called: false },
+          { id: 'p14', name: 'Ela Rahmi', handUp: false, called: false },
+          { id: 'p15', name: 'Yiğit Güneş', handUp: false, called: false },
+          { id: 'p16', name: 'Ada Harman', handUp: true, called: false },
+          { id: 'p17', name: 'Ömer Fırat', handUp: false, called: false },
+          { id: 'p18', name: 'Belinay Işık', handUp: false, called: false },
+          { id: 'p19', name: 'Alparslan Şen', handUp: false, called: false },
+          { id: 'p20', name: 'Ceren Vural', handUp: true, called: false }
+        ];
+
+        return {
+          hideSurnames: true,
+          students: students,
+          attendance: initialAttendance,
+          homeworkTrack: initialHomeworkTrack,
+          games: [],
+          homeworks: [
+            {
+              id: 'hw1',
+              title: 'Okuduğunu Anlama ve Özet Çalışması',
+              subject: 'Türkçe',
+              description: 'Belirlenen kısa hikâyeyi okuyarak ana fikir ve yardımcı fikirleri defterinize 10 cümle ile özetleyin.',
+              dueDate: due1,
+              dueTime: '17:00'
+            },
+            {
+              id: 'hw2',
+              title: 'Problem Çözme Tekrar Testi',
+              subject: 'Matematik',
+              description: 'Ders kitabındaki ünite sonu değerlendirme sorularından ilk 12 soruyu çözümleriyle birlikte tamamlayın.',
+              dueDate: due2,
+              dueTime: '18:00'
+            }
+          ],
+          pickerStudents: pickerStudents,
+          lessonPlans: [
+            {
+              id: 'lp1',
+              weekLabel: formatWeekRange(currentMon),
+              day: 'Pazartesi',
+              subject: 'Türkçe',
+              objectives: 'Metindeki ana fikri ve yardımcı düşünceleri ayırt eder; paragraf yapısını analiz eder.',
+              description: 'Dersin ilk bölümünde örnek metin birlikte okunacak, ardından grup tartışması ve kısa yazma etkinliği yapılacaktır.',
+              fileName: '',
+              fileType: '',
+              fileData: ''
+            },
+            {
+              id: 'lp2',
+              weekLabel: formatWeekRange(currentMon),
+              day: 'Çarşamba',
+              subject: 'Matematik',
+              objectives: 'Günlük yaşam problemlerini uygun işlem adımlarıyla modeller ve çözer.',
+              description: 'Tahta üzerinde 3 örnek problem çözüldükten sonra öğrenciler ikili çalışma kağıdı üzerinde pratik yapacaktır.',
+              fileName: '',
+              fileType: '',
+              fileData: ''
+            }
+          ],
+          resources: [
+            {
+              id: 'res1',
+              type: 'message',
+              title: 'Portalımıza Hoş Geldiniz',
+              content: 'Haftalık ödevlerinizi, ders planlarınızı ve eklenecek eğitici oyun bağlantılarını bu sayfadan düzenli olarak takip edebilirsiniz. Ödevleri "Google Takvime Ekle" düğmesiyle kendi takviminize kaydedip bildirim alabilirsiniz.',
+              url: '',
+              date: formatDateIso(new Date()),
+              pinned: true
+            },
+            {
+              id: 'res2',
+              type: 'resource',
+              title: 'Türk Dil Kurumu Güncel Türkçe Sözlük',
+              content: 'Kelime anlamları, yazım kuralları ve deyimler için güvenilir başvuru kaynağı.',
+              url: 'https://sozluk.gov.tr/',
+              date: formatDateIso(new Date()),
+              pinned: false
+            },
+            {
+              id: 'res3',
+              type: 'note',
+              title: 'Haftalık Okuma Hedefi',
+              content: 'Bu hafta her öğrencinin günde en az 20 dakika kitap okumasını ve beğendiği bir cümleyi not defterine yazmasını öneriyorum.',
+              url: '',
+              date: formatDateIso(new Date()),
+              pinned: false
+            }
+          ]
+        };
+      }
+
+      /* EMBEDDED_DATA_START */
+      var EMBEDDED_DATA = null;
+      /* EMBEDDED_DATA_END */
+
+      function safeReadStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function safeRemoveStorage(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function normalizeData(raw) {
+        var base = buildDefaultData();
+        if (!raw || typeof raw !== 'object') return base;
+        return {
+          hideSurnames: typeof raw.hideSurnames === 'boolean' ? raw.hideSurnames : base.hideSurnames,
+          students: Array.isArray(raw.students) ? raw.students : base.students,
+          attendance: raw.attendance && typeof raw.attendance === 'object' ? raw.attendance : base.attendance,
+          homeworkTrack: raw.homeworkTrack && typeof raw.homeworkTrack === 'object' ? raw.homeworkTrack : base.homeworkTrack,
+          games: Array.isArray(raw.games) ? raw.games : base.games,
+          homeworks: Array.isArray(raw.homeworks) ? raw.homeworks : base.homeworks,
+          pickerStudents: Array.isArray(raw.pickerStudents) ? raw.pickerStudents : base.pickerStudents,
+          lessonPlans: Array.isArray(raw.lessonPlans) ? raw.lessonPlans : base.lessonPlans,
+          resources: Array.isArray(raw.resources) ? raw.resources : base.resources
+        };
+      }
+
+      function loadStateData() {
+        var saved = safeReadStorage(STORAGE_KEY);
+        if (saved) {
+          try {
+            return normalizeData(JSON.parse(saved));
+          } catch (e) {
+            // fall through
+          }
+        }
+        if (EMBEDDED_DATA && typeof EMBEDDED_DATA === 'object') {
+          return normalizeData(EMBEDDED_DATA);
+        }
+        return buildDefaultData();
+      }
+
+      var state = {
+        data: loadStateData(),
+        isAdmin: safeReadStorage(ADMIN_SESSION_KEY) === '1',
+        cloudUser: null,
+        isCloudAdmin: false,
+        cloudStatus: 'Bulut bağlantısı hazırlanıyor...',
+        activeView: 'overview',
+        trackingTab: 'attendance',
+        selectedWeek: getMondayIso(new Date()),
+        resourceFilter: 'all',
+        pickerOnlyRaised: true,
+        pickerSelectedId: null,
+        pickerHighlightId: null,
+        pickerAnimating: false,
+        quoteIndex: Math.floor(Math.random() * TURKISH_QUOTES.length),
+        loginError: ''
+      };
+
+      function persistData() {
+        var ok = safeWriteStorage(STORAGE_KEY, JSON.stringify(state.data));
+        if (!ok) {
+          showToast('Uyarı: Tarayıcı depolama alanı dolu. Büyük dosyalar yerine bağlantı ekleyin.');
+        }
+        return ok;
+      }
+
+      function cloudCall(fnName) {
+        var cloud = window.__PORTAL_CLOUD__;
+        if (!cloud || !state.isCloudAdmin || typeof cloud[fnName] !== 'function') return;
+        var args = Array.prototype.slice.call(arguments, 1);
+        try {
+          Promise.resolve(cloud[fnName].apply(cloud, args)).catch(function (err) {
+            console.error('Bulut senkronizasyon hatası:', err);
+            showToast('Bulut kayıt hatası oluştu. Lütfen yönetici oturumunuzu kontrol edin.');
+          });
+        } catch (err) {
+          console.error('Bulut senkronizasyon hatası:', err);
+        }
+      }
+
+      window.__PORTAL_BRIDGE__ = {
+        getData: function () { return state.data; },
+        isCloudAdmin: function () { return state.isCloudAdmin; },
+        showToast: showToast,
+        setCloudStatus: function (msg) {
+          state.cloudStatus = String(msg || '');
+          var footerInfo = document.getElementById('footerStorageInfo');
+          if (footerInfo && state.cloudStatus) {
+            footerInfo.textContent = state.cloudStatus;
+          }
+          if (state.activeView === 'admin') renderMain();
+        },
+        setCloudAdmin: function (userInfo) {
+          state.cloudUser = userInfo || null;
+          state.isCloudAdmin = Boolean(userInfo && userInfo.isAdmin);
+          if (state.isCloudAdmin) {
+            state.isAdmin = true;
+            state.loginError = '';
+          }
+          renderMain();
+        },
+        applyCloudData: function (incoming) {
+          if (!incoming || typeof incoming !== 'object') return;
+          if (typeof incoming.hideSurnames === 'boolean') state.data.hideSurnames = incoming.hideSurnames;
+          if (Array.isArray(incoming.students) && incoming.students.length) state.data.students = incoming.students;
+          if (incoming.attendance && Object.keys(incoming.attendance).length) state.data.attendance = incoming.attendance;
+          if (incoming.homeworkTrack && Object.keys(incoming.homeworkTrack).length) state.data.homeworkTrack = incoming.homeworkTrack;
+          if (Array.isArray(incoming.games)) state.data.games = incoming.games;
+          if (Array.isArray(incoming.homeworks)) state.data.homeworks = incoming.homeworks;
+          if (Array.isArray(incoming.pickerStudents) && incoming.pickerStudents.length) state.data.pickerStudents = incoming.pickerStudents;
+          if (Array.isArray(incoming.lessonPlans)) state.data.lessonPlans = incoming.lessonPlans;
+          if (Array.isArray(incoming.resources)) state.data.resources = incoming.resources;
+          persistData();
+          renderMain();
+        }
+      };
+
+      function showToast(msg) {
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        window.setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3200);
+      }
+
+      /* Build Realistic Waving Turkish Flag (Official crescent & star proportions) */
+      function buildTurkishFlag() {
+        var container = document.getElementById('turkishFlagCloth');
+        if (!container) return;
+
+        // Official 5-point star centered horizontally facing left toward crescent
+        var starPoints = computeTurkishStarPoints(690, 400, 100);
+        var flagSvg =
+          '<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect width="1200" height="800" fill="#e30a17"/>' +
+          '<circle cx="425" cy="400" r="200" fill="#ffffff"/>' +
+          '<circle cx="475" cy="400" r="160" fill="#e30a17"/>' +
+          '<polygon fill="#ffffff" points="' + starPoints + '"/>' +
+          '</svg>';
+
+        var slices = 16;
+        var sliceWidth = 144 / slices;
+        var html = '';
+        for (var i = 0; i < slices; i++) {
+          var delay = (-2.8 + i * 0.14).toFixed(2);
+          var offsetX = -(i * sliceWidth).toFixed(2);
+          html +=
+            '<div class="flag-slice" style="width:' + (sliceWidth + 1).toFixed(2) + 'px; animation-delay:' + delay + 's;">' +
+            '<div style="position:absolute; top:0; left:' + offsetX + 'px; width:144px; height:96px;">' +
+            flagSvg +
+            '</div>' +
+            '</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      function computeTurkishStarPoints(cx, cy, outerR) {
+        var innerR = outerR * Math.sin(Math.PI / 10) / Math.sin(3 * Math.PI / 10);
+        var pts = [];
+        for (var i = 0; i < 10; i++) {
+          var r = i % 2 === 0 ? outerR : innerR;
+          // Angle 180 deg points the first tip straight left toward the crescent
+          var angle = Math.PI + (i * Math.PI) / 5;
+          var x = (cx + r * Math.cos(angle)).toFixed(1);
+          var y = (cy + r * Math.sin(angle)).toFixed(1);
+          pts.push(x + ',' + y);
+        }
+        return pts.join(' ');
+      }
+
+      /* Live Analog & Digital Clock */
+      function buildClockTicks() {
+        var ticksGroup = document.getElementById('clockTicks');
+        if (!ticksGroup) return;
+        var svgHtml = '';
+        for (var i = 0; i < 60; i++) {
+          var angle = i * 6;
+          var isHour = i % 5 === 0;
+          var y1 = isHour ? 12 : 14;
+          var y2 = isHour ? 21 : 17;
+          var width = isHour ? 2.2 : 1;
+          var color = isHour ? '#1c1b18' : '#b7b2a6';
+          svgHtml += '<line x1="72" y1="' + y1 + '" x2="72" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" transform="rotate(' + angle + ' 72 72)"/>';
+        }
+        ticksGroup.innerHTML = svgHtml;
+      }
+
+      function updateClock() {
+        var now = new Date();
+        var sec = now.getSeconds();
+        var min = now.getMinutes();
+        var hr = now.getHours();
+
+        var secAngle = sec * 6;
+        var minAngle = min * 6 + sec * 0.1;
+        var hrAngle = (hr % 12) * 30 + min * 0.5;
+
+        var secEl = document.getElementById('secondHand');
+        var minEl = document.getElementById('minuteHand');
+        var hrEl = document.getElementById('hourHand');
+
+        if (secEl) secEl.setAttribute('transform', 'rotate(' + secAngle + ' 72 72)');
+        if (minEl) minEl.setAttribute('transform', 'rotate(' + minAngle + ' 72 72)');
+        if (hrEl) hrEl.setAttribute('transform', 'rotate(' + hrAngle + ' 72 72)');
+
+        var timeStr = String(hr).padStart(2, '0') + ':' + String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        var dateStr = now.getDate() + ' ' + MONTHS_TR[now.getMonth()] + ' ' + now.getFullYear() + ' ' + WEEKDAYS_TR[now.getDay()];
+
+        var digTime = document.getElementById('digitalTime');
+        var digDate = document.getElementById('digitalDate');
+        var heroDate = document.getElementById('heroDateText');
+
+        if (digTime) digTime.textContent = timeStr;
+        if (digDate) digDate.textContent = dateStr;
+        if (heroDate) heroDate.textContent = dateStr;
+      }
+
+      /* Quotes */
+      function renderQuote() {
+        var q = TURKISH_QUOTES[state.quoteIndex % TURKISH_QUOTES.length];
+        var qt = document.getElementById('quoteText');
+        var qa = document.getElementById('quoteAuthor');
+        var qs = document.getElementById('quoteSource');
+        if (qt) qt.textContent = '“' + q.text + '”';
+        if (qa) qa.textContent = '— ' + q.author;
+        if (qs) qs.textContent = q.source;
+      }
+
+      function nextRandomQuote() {
+        if (TURKISH_QUOTES.length <= 1) return;
+        var next = state.quoteIndex;
+        while (next === state.quoteIndex) {
+          next = Math.floor(Math.random() * TURKISH_QUOTES.length);
+        }
+        state.quoteIndex = next;
+        renderQuote();
+      }
+
+      /* Google Calendar & ICS Helpers */
+      function buildGoogleCalendarUrl(hw) {
+        var d = parseIsoDate(hw.dueDate);
+        var timeParts = String(hw.dueTime || '17:00').split(':');
+        var hh = Number(timeParts[0]) || 17;
+        var mm = Number(timeParts[1]) || 0;
+
+        var start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0);
+        var end = new Date(start.getTime() + 60 * 60 * 1000);
+
+        function fmtLocal(dt) {
+          return (
+            String(dt.getFullYear()) +
+            String(dt.getMonth() + 1).padStart(2, '0') +
+            String(dt.getDate()).padStart(2, '0') +
+            'T' +
+            String(dt.getHours()).padStart(2, '0') +
+            String(dt.getMinutes()).padStart(2, '0') +
+            '00'
+          );
+        }
+
+        var params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: (hw.subject ? hw.subject + ' Ödevi: ' : 'Ödev: ') + hw.title,
+          dates: fmtLocal(start) + '/' + fmtLocal(end),
+          details: (hw.description || 'Ödev teslim hatırlatması.') + '\n\nBurak Turgut Öğretmen Portalı',
+          location: 'Sınıf / Okul'
+        });
+
+        return 'https://calendar.google.com/calendar/render?' + params.toString();
+      }
+
+      function downloadHomeworkIcs(hw) {
+        var d = parseIsoDate(hw.dueDate);
+        var timeParts = String(hw.dueTime || '17:00').split(':');
+        var hh = Number(timeParts[0]) || 17;
+        var mm = Number(timeParts[1]) || 0;
+        var start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0);
+        var end = new Date(start.getTime() + 60 * 60 * 1000);
+
+        function fmt(dt) {
+          return (
+            String(dt.getFullYear()) +
+            String(dt.getMonth() + 1).padStart(2, '0') +
+            String(dt.getDate()).padStart(2, '0') +
+            'T' +
+            String(dt.getHours()).padStart(2, '0') +
+            String(dt.getMinutes()).padStart(2, '0') +
+            '00'
+          );
+        }
+
+        function escIcs(s) {
+          return String(s || '').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+        }
+
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Burak Turgut Ogretmen Portali//TR',
+          'BEGIN:VEVENT',
+          'UID:' + hw.id + '@burakturgutportal',
+          'DTSTART:' + fmt(start),
+          'DTEND:' + fmt(end),
+          'SUMMARY:' + escIcs((hw.subject ? hw.subject + ' Ödevi: ' : 'Ödev: ') + hw.title),
+          'DESCRIPTION:' + escIcs(hw.description || 'Ödev teslim hatırlatması.'),
+          'BEGIN:VALARM',
+          'TRIGGER:-PT1H',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:Ödev teslimine 1 saat kaldı',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'odev-' + hw.dueDate + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Takvim dosyası (.ics) indirildi.');
+      }
+
+      /* Navigation & Chrome Sync */
+      function syncChrome() {
+        var isAdmin = state.isAdmin;
+        var modeBadge = document.getElementById('modeBadgeText');
+        var heroRole = document.getElementById('heroRoleText');
+        var topAdminBtn = document.getElementById('topAdminBtn');
+        var gameFormWrap = document.getElementById('gameAdminFormWrap');
+
+        if (modeBadge) modeBadge.textContent = isAdmin ? 'Yönetici' : 'Öğrenci';
+        if (heroRole) {
+          heroRole.textContent = state.isCloudAdmin
+            ? 'Bulut Yönetici Modu Aktif'
+            : (isAdmin ? 'Yerel Yönetici Modu Aktif (Burak)' : 'Öğrenci Görüntüleme Modu');
+        }
+        if (topAdminBtn) {
+          topAdminBtn.textContent = isAdmin ? 'Yönetim Paneli' : 'Yönetici Girişi';
+          topAdminBtn.className = isAdmin ? 'btn btn-sm btn-dark' : 'btn btn-sm';
+        }
+        if (gameFormWrap) {
+          gameFormWrap.classList.toggle('hidden', !isAdmin);
+        }
+
+        document.getElementById('navCountStudents').textContent = String(state.data.students.length);
+        document.getElementById('navCountHomework').textContent = String(state.data.homeworks.length);
+        document.getElementById('navCountPicker').textContent = String(state.data.pickerStudents.length);
+        document.getElementById('navCountPlans').textContent = String(state.data.lessonPlans.length);
+        document.getElementById('navCountResources').textContent = String(state.data.resources.length);
+        document.getElementById('gamesCountLabel').textContent = String(state.data.games.length);
+
+        var navBtns = document.querySelectorAll('[data-nav]');
+        navBtns.forEach(function (btn) {
+          if (btn.id === 'topAdminBtn') return;
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === state.activeView);
+        });
+      }
+
+      /* Render Left Game Zone */
+      function renderGames() {
+        var container = document.getElementById('gamesList');
+        if (!container) return;
+        var games = state.data.games;
+        if (!games.length) {
+          container.innerHTML =
+            '<div class="empty-state" style="padding:16px 12px;">' +
+            (state.isAdmin
+              ? 'Henüz oyun eklenmedi. Aşağıdaki formdan ilk oyun bağlantısını ekleyebilirsiniz.'
+              : 'Öğretmeniniz yakında eğitici oyun bağlantılarını burada paylaşacak.') +
+            '</div>';
+          return;
+        }
+
+        var html = '';
+        games.forEach(function (g) {
+          var safeHref = sanitizeUrl(g.url);
+          var displayHost = safeHref.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+          html +=
+            '<div class="game-item">' +
+            '<a class="game-link" href="' + escapeHtml(safeHref || '#') + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="game-name">' + escapeHtml(g.title) + '</span>' +
+            '<span class="game-url">' + escapeHtml(displayHost || g.url) + '</span>' +
+            '</a>' +
+            (state.isAdmin
+              ? '<button type="button" class="btn btn-sm btn-danger btn-icon" data-delete-game="' + escapeHtml(g.id) + '" title="Oyunu sil" aria-label="' + escapeHtml(g.title) + ' oyununu sil">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>' +
+                '</button>'
+              : '<span aria-hidden="true" style="color:var(--text-muted); font-size:13px;">↗</span>') +
+            '</div>';
+        });
+        container.innerHTML = html;
+      }
+
+      /* View: Genel Bakış */
+      function renderOverview() {
+        var pinned = state.data.resources.filter(function (r) { return r.pinned; });
+        var upcomingHw = state.data.homeworks
+          .slice()
+          .sort(function (a, b) { return (a.dueDate + a.dueTime).localeCompare(b.dueDate + b.dueTime); })
+          .slice(0, 3);
+        var raisedCount = state.data.pickerStudents.filter(function (p) { return p.handUp && !p.called; }).length;
+
+        var html =
+          '<div class="summary-grid" style="margin-bottom:20px;">' +
+          '<button type="button" class="summary-item" data-nav="tracking">' +
+          '<div class="summary-value">' + state.data.students.length + '</div>' +
+          '<div class="summary-label">Takip Edilen Öğrenci</div>' +
+          '</button>' +
+          '<button type="button" class="summary-item" data-nav="homework">' +
+          '<div class="summary-value">' + state.data.homeworks.length + '</div>' +
+          '<div class="summary-label">Aktif Ödev</div>' +
+          '</button>' +
+          '<button type="button" class="summary-item" data-nav="picker">' +
+          '<div class="summary-value">' + raisedCount + ' / ' + state.data.pickerStudents.length + '</div>' +
+          '<div class="summary-label">Parmak Kaldıran</div>' +
+          '</button>' +
+          '<button type="button" class="summary-item" data-nav="plans">' +
+          '<div class="summary-value">' + state.data.lessonPlans.length + '</div>' +
+          '<div class="summary-label">Ders Planı</div>' +
+          '</button>' +
+          '</div>';
+
+        // Pinned Announcements
+        html += '<section class="panel" style="margin-bottom:20px;">' +
+          '<div class="panel-header">' +
+          '<div><h2 class="panel-title">Öğretmen Mesajları &amp; Duyurular</h2><p class="panel-subtitle">Ana sayfada sabitlenen güncel notlar</p></div>' +
+          '<button type="button" class="btn btn-sm" data-nav="resources">Tümünü Gör</button>' +
+          '</div>';
+
+        if (!pinned.length) {
+          html += '<div class="empty-state">Ana sayfaya sabitlenmiş mesaj bulunmuyor.</div>';
+        } else {
+          html += '<div class="item-list">';
+          pinned.forEach(function (item) {
+            html +=
+              '<article class="entry-row">' +
+              '<div class="entry-top">' +
+              '<div>' +
+              '<h3 class="entry-title">' + escapeHtml(item.title) + '</h3>' +
+              '<div class="entry-meta"><span>' + escapeHtml(typeLabel(item.type)) + '</span><span aria-hidden="true">·</span><span>' + escapeHtml(formatTurkishDate(item.date)) + '</span></div>' +
+              '</div>' +
+              '</div>' +
+              '<p class="entry-body">' + escapeHtml(item.content) + '</p>' +
+              '</article>';
+          });
+          html += '</div>';
+        }
+        html += '</section>';
+
+        // Upcoming Homework
+        html += '<section class="panel">' +
+          '<div class="panel-header">' +
+          '<div><h2 class="panel-title">Yaklaşan Ödevler</h2><p class="panel-subtitle">Google Takvime ekleyip bildirim alabilirsiniz</p></div>' +
+          '<button type="button" class="btn btn-sm" data-nav="homework">Ödevlere Git</button>' +
+          '</div>';
+
+        if (!upcomingHw.length) {
+          html += '<div class="empty-state">Henüz tanımlanmış bir ödev bulunmuyor.</div>';
+        } else {
+          html += '<div class="item-list">';
+          upcomingHw.forEach(function (hw) {
+            html += renderHomeworkCard(hw, false);
+          });
+          html += '</div>';
+        }
+        html += '</section>';
+
+        return html;
+      }
+
+      /* View: Haftalık Takip (10 Students Attendance & Homework) */
+      function getWeekCell(bucket, weekKey, studentId, dayKey) {
+        if (!bucket[weekKey] || !bucket[weekKey][studentId]) return '';
+        return bucket[weekKey][studentId][dayKey] || '';
+      }
+
+      function statusMeta(mode, code) {
+        if (mode === 'attendance') {
+          if (code === 'present') return { text: '✓ Geldi', cls: 'status-present' };
+          if (code === 'absent') return { text: '× Yok', cls: 'status-absent' };
+          if (code === 'excused') return { text: '! İzinli', cls: 'status-excused' };
+          return { text: '—', cls: 'status-none' };
+        }
+        if (code === 'done') return { text: '✓ Yaptı', cls: 'status-done' };
+        if (code === 'partial') return { text: '~ Eksik', cls: 'status-partial' };
+        if (code === 'missing') return { text: '× Yapmadı', cls: 'status-missing' };
+        return { text: '—', cls: 'status-none' };
+      }
+
+      function renderTracking() {
+        var mode = state.trackingTab;
+        var weekKey = state.selectedWeek;
+        var bucket = mode === 'attendance' ? state.data.attendance : state.data.homeworkTrack;
+        var hideSurnames = state.data.hideSurnames;
+
+        var html = '<section class="panel">';
+        html +=
+          '<div class="section-head">' +
+          '<div>' +
+          '<h2 class="section-title">Haftalık Öğrenci Takibi</h2>' +
+          '<p class="section-desc">' + (state.isAdmin
+            ? 'Hücrelere tıklayarak öğrencilerin günlük durumlarını güncelleyebilirsiniz.'
+            : 'Bu tabloyu öğrenciler salt okunur olarak görüntüleyebilir.') + '</p>' +
+          '</div>' +
+          '<div class="segmented" role="tablist" aria-label="Takip Türü">' +
+          '<button type="button" class="seg-btn ' + (mode === 'attendance' ? 'active' : '') + '" data-track-tab="attendance">Devamsızlık</button>' +
+          '<button type="button" class="seg-btn ' + (mode === 'homework' ? 'active' : '') + '" data-track-tab="homework">Ödev Takibi</button>' +
+          '</div>' +
+          '</div>';
+
+        html +=
+          '<div class="toolbar-row">' +
+          '<div class="week-nav">' +
+          '<button type="button" class="btn btn-sm" id="prevWeekBtn">← Önceki</button>' +
+          '<span class="week-label">' + escapeHtml(formatWeekRange(weekKey)) + '</span>' +
+          '<button type="button" class="btn btn-sm" id="nextWeekBtn">Sonraki →</button>' +
+          '<button type="button" class="btn btn-sm" id="thisWeekBtn">Bu Hafta</button>' +
+          '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+          '<button type="button" class="btn btn-sm" id="toggleSurnameBtn">' +
+          (hideSurnames ? 'Soyadlarını Göster' : 'Soyadlarını Gizle') +
+          '</button>' +
+          (state.isAdmin
+            ? '<button type="button" class="btn btn-sm" id="fillWeekBtn">' + (mode === 'attendance' ? 'Tümünü Geldi Yap' : 'Tümünü Yaptı Yap') + '</button>'
+            : '') +
+          '</div>' +
+          '</div>';
+
+        if (state.isAdmin) {
+          html +=
+            '<form id="addStudentForm" class="admin-box" style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">' +
+            '<div class="field" style="flex:1; min-width:200px;">' +
+            '<label for="newStudentName">Yeni Öğrenci Ekle (Ad Soyad)</label>' +
+            '<input id="newStudentName" class="input" type="text" placeholder="Örn. Selin Akın" maxlength="60" required />' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary">Öğrenci Ekle</button>' +
+            '</form>';
+        }
+
+        if (!state.data.students.length) {
+          html += '<div class="empty-state">Takip listesinde öğrenci bulunmuyor.</div>';
+        } else {
+          html += '<div class="table-wrap"><table><thead><tr>';
+          html += '<th style="width:44px;">#</th>';
+          html += '<th>Öğrenci</th>';
+          DAYS.forEach(function (d) {
+            html += '<th class="day-header">' + d.label + '</th>';
+          });
+          html += '<th style="text-align:right;">Haftalık Özet</th>';
+          if (state.isAdmin) html += '<th style="width:52px; text-align:center;">Sil</th>';
+          html += '</tr></thead><tbody>';
+
+          state.data.students.forEach(function (st, idx) {
+            var posCount = 0;
+            var markedCount = 0;
+            html += '<tr>';
+            html += '<td class="tabular-nums" style="color:var(--text-muted);">' + (idx + 1) + '</td>';
+            html += '<td style="font-weight:600; white-space:nowrap;">' + escapeHtml(maskSurname(st.name, hideSurnames)) + '</td>';
+
+            DAYS.forEach(function (d) {
+              var code = getWeekCell(bucket, weekKey, st.id, d.key);
+              if (code) {
+                markedCount++;
+                if ((mode === 'attendance' && code === 'present') || (mode === 'homework' && code === 'done')) {
+                  posCount++;
+                }
+              }
+              var meta = statusMeta(mode, code);
+              html +=
+                '<td class="day-cell">' +
+                '<button type="button" class="status-btn ' + meta.cls + (state.isAdmin ? '' : ' readonly') + '" ' +
+                (state.isAdmin ? 'data-cycle-cell="' + escapeHtml(st.id) + '|' + d.key + '"' : 'disabled aria-disabled="true"') +
+                '>' + escapeHtml(meta.text) + '</button>' +
+                '</td>';
+            });
+
+            var summaryTxt = markedCount ? (posCount + ' / ' + markedCount) : '—';
+            html += '<td class="tabular-nums" style="text-align:right; font-weight:600; white-space:nowrap;">' + summaryTxt + '</td>';
+            if (state.isAdmin) {
+              html +=
+                '<td style="text-align:center;">' +
+                '<button type="button" class="btn btn-sm btn-danger btn-icon" data-delete-student="' + escapeHtml(st.id) + '" aria-label="Öğrenciyi sil">×</button>' +
+                '</td>';
+            }
+            html += '</tr>';
+          });
+
+          html += '</tbody></table></div>';
+        }
+
+        html +=
+          '<div style="margin-top:12px; font-size:12.5px; color:var(--text-muted);">' +
+          (mode === 'attendance'
+            ? 'Sıralama: ✓ Geldi · × Yok · ! İzinli · — İşaretlenmedi'
+            : 'Sıralama: ✓ Yaptı · ~ Eksik · × Yapmadı · — İşaretlenmedi') +
+          '</div>';
+
+        html += '</section>';
+        return html;
+      }
+
+      /* View: Homework & Google Calendar */
+      function renderHomeworkCard(hw, showDelete) {
+        var calUrl = buildGoogleCalendarUrl(hw);
+        return (
+          '<article class="entry-row">' +
+          '<div class="entry-top">' +
+          '<div>' +
+          '<h3 class="entry-title">' + escapeHtml(hw.title) + '</h3>' +
+          '<div class="entry-meta">' +
+          '<span>' + escapeHtml(hw.subject || 'Genel') + '</span>' +
+          '<span aria-hidden="true">·</span>' +
+          '<span>Son Teslim: ' + escapeHtml(formatTurkishDate(hw.dueDate)) + ' ' + escapeHtml(hw.dueTime || '17:00') + '</span>' +
+          '</div>' +
+          '</div>' +
+          (showDelete && state.isAdmin
+            ? '<button type="button" class="btn btn-sm btn-danger" data-delete-hw="' + escapeHtml(hw.id) + '">Sil</button>'
+            : '') +
+          '</div>' +
+          (hw.description ? '<p class="entry-body">' + escapeHtml(hw.description) + '</p>' : '') +
+          '<div class="entry-actions">' +
+          '<a class="btn btn-sm btn-primary" href="' + escapeHtml(calUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="11" x2="21" y2="11"/></svg>' +
+          'Google Takvime Ekle' +
+          '</a>' +
+          '<button type="button" class="btn btn-sm" data-ics-hw="' + escapeHtml(hw.id) + '">.ics İndir</button>' +
+          '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderHomework() {
+        var sorted = state.data.homeworks
+          .slice()
+          .sort(function (a, b) { return (a.dueDate + a.dueTime).localeCompare(b.dueDate + b.dueTime); });
+
+        var html = '<section class="panel">';
+        html +=
+          '<div class="section-head">' +
+          '<div>' +
+          '<h2 class="section-title">Haftalık Ödevler &amp; Takvim</h2>' +
+          '<p class="section-desc">Ödevleri Google Takviminize ekleyerek teslim tarihinden önce bildirim alabilirsiniz.</p>' +
+          '</div>' +
+          '</div>';
+
+        if (state.isAdmin) {
+          html +=
+            '<form id="addHomeworkForm" class="admin-box form-stack">' +
+            '<div class="form-grid-2">' +
+            '<div class="field">' +
+            '<label for="hwTitleInput">Ödev Başlığı</label>' +
+            '<input id="hwTitleInput" class="input" type="text" placeholder="Örn. Kesirler Çalışma Kağıdı" maxlength="100" required />' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="hwSubjectInput">Ders / Konu</label>' +
+            '<input id="hwSubjectInput" class="input" type="text" placeholder="Örn. Matematik" maxlength="40" required />' +
+            '</div>' +
+            '</div>' +
+            '<div class="form-grid-2">' +
+            '<div class="field">' +
+            '<label for="hwDateInput">Teslim Tarihi</label>' +
+            '<input id="hwDateInput" class="input" type="date" value="' + escapeHtml(addDaysIso(getMondayIso(new Date()), 4)) + '" required />' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="hwTimeInput">Teslim Saati</label>' +
+            '<input id="hwTimeInput" class="input" type="time" value="17:00" required />' +
+            '</div>' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="hwDescInput">Açıklama</label>' +
+            '<textarea id="hwDescInput" class="textarea" placeholder="Ödev yönergesini ve sayfa numaralarını yazın..." maxlength="800"></textarea>' +
+            '</div>' +
+            '<div><button type="submit" class="btn btn-primary">Ödev Ekle</button></div>' +
+            '</form>';
+        }
+
+        if (!sorted.length) {
+          html += '<div class="empty-state">Henüz ödev eklenmemiş.</div>';
+        } else {
+          html += '<div class="item-list">';
+          sorted.forEach(function (hw) {
+            html += renderHomeworkCard(hw, true);
+          });
+          html += '</div>';
+        }
+
+        html += '</section>';
+        return html;
+      }
+
+      /* View: Söz Hakkı (20 Students Hand-Raising Random Picker) */
+      function renderPicker() {
+        var list = state.data.pickerStudents;
+        var raised = list.filter(function (p) { return p.handUp; });
+        var eligible = state.pickerOnlyRaised
+          ? list.filter(function (p) { return p.handUp && !p.called; })
+          : list.filter(function (p) { return !p.called; });
+
+        var activeId = state.pickerHighlightId || state.pickerSelectedId;
+        var activeStudent = list.find(function (p) { return p.id === activeId; });
+        var displayName = activeStudent
+          ? maskSurname(activeStudent.name, state.data.hideSurnames)
+          : 'Henüz seçim yapılmadı';
+
+        var html = '<section class="panel">';
+        html +=
+          '<div class="section-head">' +
+          '<div>' +
+          '<h2 class="section-title">Söz Hakkı Seçici</h2>' +
+          '<p class="section-desc">Öğrencilere tıklayarak parmak kaldırın; ardından rastgele söz hakkı vermek için Seç düğmesine basın.</p>' +
+          '</div>' +
+          '<div class="segmented">' +
+          '<button type="button" class="seg-btn ' + (state.pickerOnlyRaised ? 'active' : '') + '" data-picker-mode="raised">Parmak Kaldıranlar (' + raised.length + ')</button>' +
+          '<button type="button" class="seg-btn ' + (!state.pickerOnlyRaised ? 'active' : '') + '" data-picker-mode="all">Tüm Sınıf (' + list.length + ')</button>' +
+          '</div>' +
+          '</div>';
+
+        html +=
+          '<div class="picker-spotlight">' +
+          '<div class="picker-kicker">' +
+          (state.pickerAnimating
+            ? 'Rastgele öğrenci belirleniyor...'
+            : (activeStudent ? (activeStudent.handUp ? 'Parmak kaldıran öğrenci seçildi' : 'Sınıftan öğrenci seçildi') : 'Uygun aday sayısı: ' + eligible.length)) +
+          '</div>' +
+          '<div class="picker-selected" id="pickerSelectedName">' + escapeHtml(displayName) + '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">' +
+          '<button type="button" class="btn btn-primary" id="pickRandomBtn" ' + (state.pickerAnimating ? 'disabled' : '') + '>' +
+          'Rastgele Seç' +
+          '</button>' +
+          (activeStudent && !state.pickerAnimating
+            ? '<button type="button" class="btn" id="markCalledBtn">' + (activeStudent.called ? 'Söz Hakkını Geri Al' : 'Söz Verildi İşaretle') + '</button>'
+            : '') +
+          '</div>' +
+          '</div>';
+
+        html +=
+          '<div class="toolbar-row">' +
+          '<span style="font-size:13px; color:var(--text-secondary);">Öğrenci kartına tıklayarak parmak durumunu değiştirin.</span>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+          '<button type="button" class="btn btn-sm" id="randomHandsBtn">Rastgele Parmak</button>' +
+          '<button type="button" class="btn btn-sm" id="lowerAllHandsBtn">Parmakları İndir</button>' +
+          '<button type="button" class="btn btn-sm" id="resetRoundBtn">Turu Sıfırla</button>' +
+          '</div>' +
+          '</div>';
+
+        if (state.isAdmin) {
+          html +=
+            '<form id="addPickerStudentForm" class="admin-box" style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">' +
+            '<div class="field" style="flex:1; min-width:200px;">' +
+            '<label for="newPickerName">Söz Hakkı Listesine Öğrenci Ekle</label>' +
+            '<input id="newPickerName" class="input" type="text" placeholder="Örn. Deniz Yılmazer" maxlength="60" required />' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary">Ekle</button>' +
+            '</form>';
+        }
+
+        html += '<div class="picker-grid">';
+        list.forEach(function (st) {
+          var cls = 'student-tile';
+          if (state.pickerHighlightId === st.id || (!state.pickerAnimating && state.pickerSelectedId === st.id)) {
+            cls += ' highlight';
+          } else if (st.handUp) {
+            cls += ' hand-up';
+          }
+          if (st.called && state.pickerHighlightId !== st.id && state.pickerSelectedId !== st.id) {
+            cls += ' called';
+          }
+
+          var stateText = st.called ? 'Söz aldı' : (st.handUp ? '✋ Parmak kaldırdı' : 'Bekliyor');
+          html +=
+            '<div class="' + cls + '" role="button" tabindex="0" data-toggle-hand="' + escapeHtml(st.id) + '">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">' +
+            '<span class="tile-name">' + escapeHtml(maskSurname(st.name, state.data.hideSurnames)) + '</span>' +
+            (state.isAdmin
+              ? '<button type="button" class="btn btn-sm btn-icon" style="width:24px; height:24px; min-height:24px; min-width:24px; padding:0;" data-delete-picker="' + escapeHtml(st.id) + '" aria-label="Sil">×</button>'
+              : '') +
+            '</div>' +
+            '<div class="tile-state"><span>' + stateText + '</span></div>' +
+            '</div>';
+        });
+        html += '</div>';
+
+        html += '</section>';
+        return html;
+      }
+
+      /* View: Ders Planları */
+      function renderPlans() {
+        var plans = state.data.lessonPlans;
+        var html = '<section class="panel">';
+        html +=
+          '<div class="section-head">' +
+          '<div>' +
+          '<h2 class="section-title">Haftalık Ders Planları</h2>' +
+          '<p class="section-desc">Haftalık konu dağılımlarını, kazanımları ve eklenen plan dosyalarını buradan takip edebilirsiniz.</p>' +
+          '</div>' +
+          '</div>';
+
+        if (state.isAdmin) {
+          html +=
+            '<form id="addPlanForm" class="admin-box form-stack">' +
+            '<div class="form-grid-2">' +
+            '<div class="field">' +
+            '<label for="planWeekInput">Hafta</label>' +
+            '<input id="planWeekInput" class="input" type="text" value="' + escapeHtml(formatWeekRange(state.selectedWeek)) + '" maxlength="60" required />' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="planDayInput">Gün</label>' +
+            '<select id="planDayInput" class="select">' +
+            '<option value="Pazartesi">Pazartesi</option>' +
+            '<option value="Salı">Salı</option>' +
+            '<option value="Çarşamba">Çarşamba</option>' +
+            '<option value="Perşembe">Perşembe</option>' +
+            '<option value="Cuma">Cuma</option>' +
+            '<option value="Tüm Hafta">Tüm Hafta</option>' +
+            '</select>' +
+            '</div>' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="planSubjectInput">Ders / Konu Başlığı</label>' +
+            '<input id="planSubjectInput" class="input" type="text" placeholder="Örn. Türkçe — Anlam Bilgisi" maxlength="100" required />' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="planObjectivesInput">Kazanımlar</label>' +
+            '<input id="planObjectivesInput" class="input" type="text" placeholder="Öğrencinin bu derste kazanacağı hedef..." maxlength="300" />' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="planDescInput">Ders Akışı ve Notlar</label>' +
+            '<textarea id="planDescInput" class="textarea" placeholder="Etkinlik adımlarını veya materyal notlarını yazın..." maxlength="1500"></textarea>' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="planFileInput">Plan Dosyası Ekle (İsteğe bağlı, en fazla 350 KB)</label>' +
+            '<input id="planFileInput" class="input" type="file" accept=".pdf,.txt,.md,.doc,.docx,.png,.jpg,.jpeg" />' +
+            '</div>' +
+            '<div><button type="submit" class="btn btn-primary">Ders Planı Kaydet</button></div>' +
+            '</form>';
+        }
+
+        if (!plans.length) {
+          html += '<div class="empty-state">Henüz ders planı yüklenmedi.</div>';
+        } else {
+          html += '<div class="item-list">';
+          plans.forEach(function (pl) {
+            html +=
+              '<article class="entry-row">' +
+              '<div class="entry-top">' +
+              '<div>' +
+              '<h3 class="entry-title">' + escapeHtml(pl.subject) + '</h3>' +
+              '<div class="entry-meta"><span>' + escapeHtml(pl.weekLabel) + '</span><span aria-hidden="true">·</span><span>' + escapeHtml(pl.day) + '</span></div>' +
+              '</div>' +
+              (state.isAdmin
+                ? '<button type="button" class="btn btn-sm btn-danger" data-delete-plan="' + escapeHtml(pl.id) + '">Sil</button>'
+                : '') +
+              '</div>' +
+              (pl.objectives ? '<p class="entry-body" style="color:var(--text);"><strong>Kazanım:</strong> ' + escapeHtml(pl.objectives) + '</p>' : '') +
+              (pl.description ? '<p class="entry-body">' + escapeHtml(pl.description) + '</p>' : '') +
+              (pl.fileName && pl.fileData
+                ? '<div class="entry-actions">' +
+                  '<a class="btn btn-sm" href="' + escapeHtml(pl.fileData) + '" download="' + escapeHtml(pl.fileName) + '">' +
+                  'Dosyayı İndir: ' + escapeHtml(pl.fileName) +
+                  '</a></div>'
+                : '') +
+              '</article>';
+          });
+          html += '</div>';
+        }
+
+        html += '</section>';
+        return html;
+      }
+
+      /* View: Kaynaklar & Notlar */
+      function typeLabel(t) {
+        if (t === 'resource') return 'Kaynak';
+        if (t === 'note') return 'Not';
+        return 'Mesaj';
+      }
+
+      function renderResources() {
+        var filter = state.resourceFilter;
+        var items = state.data.resources.filter(function (r) {
+          return filter === 'all' || r.type === filter;
+        });
+
+        var html = '<section class="panel">';
+        html +=
+          '<div class="section-head">' +
+          '<div>' +
+          '<h2 class="section-title">Kaynaklar, Notlar &amp; Mesajlar</h2>' +
+          '<p class="section-desc">Öğretmenin paylaştığı faydalı bağlantılar, çalışma notları ve sınıf duyuruları.</p>' +
+          '</div>' +
+          '<div class="segmented">' +
+          '<button type="button" class="seg-btn ' + (filter === 'all' ? 'active' : '') + '" data-res-filter="all">Tümü</button>' +
+          '<button type="button" class="seg-btn ' + (filter === 'resource' ? 'active' : '') + '" data-res-filter="resource">Kaynaklar</button>' +
+          '<button type="button" class="seg-btn ' + (filter === 'note' ? 'active' : '') + '" data-res-filter="note">Notlar</button>' +
+          '<button type="button" class="seg-btn ' + (filter === 'message' ? 'active' : '') + '" data-res-filter="message">Mesajlar</button>' +
+          '</div>' +
+          '</div>';
+
+        if (state.isAdmin) {
+          html +=
+            '<form id="addResourceForm" class="admin-box form-stack">' +
+            '<div class="form-grid-2">' +
+            '<div class="field">' +
+            '<label for="resTypeInput">Tür</label>' +
+            '<select id="resTypeInput" class="select">' +
+            '<option value="resource">Kaynak (Bağlantı)</option>' +
+            '<option value="note">Ders Notu</option>' +
+            '<option value="message">Sınıf Mesajı / Duyuru</option>' +
+            '</select>' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="resTitleInput">Başlık</label>' +
+            '<input id="resTitleInput" class="input" type="text" placeholder="Örn. EBA Çalışma Kitaplığı" maxlength="100" required />' +
+            '</div>' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="resUrlInput">Bağlantı Linki (İsteğe bağlı)</label>' +
+            '<input id="resUrlInput" class="input" type="url" placeholder="https://..." maxlength="300" />' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="resContentInput">İçerik / Mesaj</label>' +
+            '<textarea id="resContentInput" class="textarea" placeholder="Açıklama veya sınıf mesajınızı yazın..." maxlength="1500" required></textarea>' +
+            '</div>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">' +
+            '<label style="display:inline-flex; align-items:center; gap:8px; font-size:13.5px; cursor:pointer;">' +
+            '<input id="resPinnedInput" type="checkbox" /> Ana sayfada sabitle' +
+            '</label>' +
+            '<button type="submit" class="btn btn-primary">Paylaş</button>' +
+            '</div>' +
+            '</form>';
+        }
+
+        if (!items.length) {
+          html += '<div class="empty-state">Bu kategoride henüz paylaşım bulunmuyor.</div>';
+        } else {
+          html += '<div class="item-list">';
+          items.forEach(function (item) {
+            var safeHref = item.url ? sanitizeUrl(item.url) : '';
+            html +=
+              '<article class="entry-row">' +
+              '<div class="entry-top">' +
+              '<div>' +
+              '<h3 class="entry-title">' + escapeHtml(item.title) + '</h3>' +
+              '<div class="entry-meta">' +
+              '<span>' + escapeHtml(typeLabel(item.type)) + '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span>' + escapeHtml(formatTurkishDate(item.date)) + '</span>' +
+              (item.pinned ? '<span aria-hidden="true">·</span><span style="color:var(--accent-dark); font-weight:600;">Ana Sayfada Sabit</span>' : '') +
+              '</div>' +
+              '</div>' +
+              (state.isAdmin
+                ? '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+                  '<button type="button" class="btn btn-sm" data-pin-res="' + escapeHtml(item.id) + '">' + (item.pinned ? 'Sabiti Kaldır' : 'Sabitle') + '</button>' +
+                  '<button type="button" class="btn btn-sm btn-danger" data-delete-res="' + escapeHtml(item.id) + '">Sil</button>' +
+                  '</div>'
+                : '') +
+              '</div>' +
+              '<p class="entry-body">' + escapeHtml(item.content) + '</p>' +
+              (safeHref
+                ? '<div class="entry-actions"><a class="btn btn-sm" href="' + escapeHtml(safeHref) + '" target="_blank" rel="noopener noreferrer">Kaynağı Aç ↗</a></div>'
+                : '') +
+              '</article>';
+          });
+          html += '</div>';
+        }
+
+        html += '</section>';
+        return html;
+      }
+
+      /* View: Yönetici Girişi & Yönetim Paneli */
+      function renderAdmin() {
+        var html = '<section class="panel">';
+        if (!state.isAdmin) {
+          html +=
+            '<div class="section-head">' +
+            '<div>' +
+            '<h2 class="section-title">Yönetici Girişi</h2>' +
+            '<p class="section-desc">Öğretmen hesabı ile giriş yaparak öğrenci, ödev, oyun, ders planı ve kaynak yönetimi yapabilirsiniz.</p>' +
+            '</div>' +
+            '</div>' +
+            (state.loginError ? '<div class="notice notice-error" style="margin-bottom:14px;">' + escapeHtml(state.loginError) + '</div>' : '') +
+            '<div class="admin-box" style="max-width:480px;">' +
+            '<h3 class="panel-title" style="margin-bottom:6px;">Bulut Yönetici Girişi (Önerilen)</h3>' +
+            '<p class="panel-subtitle" style="margin-bottom:12px;">Google hesabınızla giriş yaptığınızda eklediğiniz tüm ödevler, oyunlar, öğrenciler ve ders planları veritabanına kaydedilir ve tüm öğrencilerin cihazlarında görünür.</p>' +
+            '<button type="button" class="btn btn-primary" id="googleAdminLoginBtn">Google ile Yönetici Girişi</button>' +
+            '</div>' +
+            '<form id="adminLoginForm" class="form-stack" style="max-width:420px;">' +
+            '<div class="field">' +
+            '<label for="loginUsername">Yerel Kullanıcı Adı</label>' +
+            '<input id="loginUsername" class="input" type="text" autocomplete="username" placeholder="Kullanıcı adınız" required />' +
+            '</div>' +
+            '<div class="field">' +
+            '<label for="loginPassword">Şifre</label>' +
+            '<input id="loginPassword" class="input" type="password" autocomplete="current-password" placeholder="Şifreniz" required />' +
+            '</div>' +
+            '<div><button type="submit" class="btn">Yerel Giriş Yap</button></div>' +
+            '</form>' +
+            '<div class="notice" style="margin-top:20px; max-width:560px;">' +
+            'Öğrenciler giriş yapmadan portalın tüm içeriklerini (ödevler, ders planları, oyun bağlantıları, kaynaklar ve haftalık takip tablosu) salt okunur olarak görebilir.' +
+            '</div>';
+        } else {
+          html +=
+            '<div class="section-head">' +
+            '<div>' +
+            '<h2 class="section-title">Yönetim Paneli</h2>' +
+            '<p class="section-desc">Tüm ekleme, silme ve güncelleme araçları portal genelinde etkinleştirildi.</p>' +
+            '</div>' +
+            '<button type="button" class="btn btn-danger" id="adminLogoutBtn">Çıkış Yap</button>' +
+            '</div>' +
+            '<div class="notice ' + (state.isCloudAdmin ? 'notice-admin' : 'notice-warn') + '" style="margin-bottom:18px;">' +
+            (state.isCloudAdmin
+              ? 'Bulut senkronizasyonu aktif: <strong>' + escapeHtml(state.cloudUser ? state.cloudUser.email : 'Yönetici') + '</strong>'
+              : 'Yerel oturum açık (<strong>Burak Turgut</strong>). Değişikliklerin tüm öğrencilerde canlı görünmesi için Google ile yönetici girişi yapın.') +
+            '</div>' +
+            '<div class="admin-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">' +
+            '<div>' +
+            '<div style="font-weight:700; font-size:14px;">Firebase Bulut Veritabanı</div>' +
+            '<div style="font-size:12.5px; color:var(--text-muted);">' + escapeHtml(state.cloudStatus || 'Hazır') + '</div>' +
+            '</div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+            (state.isCloudAdmin
+              ? '<button type="button" class="btn btn-primary btn-sm" id="syncCloudBtn">Mevcut Verileri Buluta Eşitle</button>' +
+                '<button type="button" class="btn btn-sm" id="googleAdminLogoutBtn">Google Oturumunu Kapat</button>'
+              : '<button type="button" class="btn btn-primary btn-sm" id="googleAdminLoginBtn">Google ile Buluta Bağlan</button>') +
+            '</div>' +
+            '</div>' +
+            '<div class="summary-grid" style="margin-bottom:20px;">' +
+            '<div class="summary-item" data-nav="tracking"><div class="summary-value">' + state.data.students.length + '</div><div class="summary-label">Takip Öğrencisi</div></div>' +
+            '<div class="summary-item" data-nav="picker"><div class="summary-value">' + state.data.pickerStudents.length + '</div><div class="summary-label">Söz Hakkı Listesi</div></div>' +
+            '<div class="summary-item" data-nav="homework"><div class="summary-value">' + state.data.homeworks.length + '</div><div class="summary-label">Ödev</div></div>' +
+            '<div class="summary-item" data-nav="plans"><div class="summary-value">' + state.data.lessonPlans.length + '</div><div class="summary-label">Ders Planı</div></div>' +
+            '</div>' +
+            '<h3 class="panel-title" style="margin-bottom:10px;">GitHub Paylaşımı ve Yedekleme</h3>' +
+            '<p class="panel-subtitle" style="margin-bottom:14px;">Dilerseniz verileri içine gömülmüş güncel <strong>index.html</strong> dosyasını indirip doğrudan GitHub deponuza yükleyebilir veya JSON yedeği alabilirsiniz.</p>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">' +
+            '<button type="button" class="btn btn-primary" id="exportHtmlBtn">GitHub İçin Güncel index.html İndir</button>' +
+            '<button type="button" class="btn" id="exportJsonBtn">JSON Yedeği İndir</button>' +
+            '<label class="btn" style="cursor:pointer;">' +
+            'JSON Yedeği Yükle' +
+            '<input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />' +
+            '</label>' +
+            '<button type="button" class="btn btn-danger" id="resetDataBtn">Varsayılan Verilere Dön</button>' +
+            '</div>' +
+            '<div class="divider"></div>' +
+            '<h3 class="panel-title" style="margin-bottom:10px;">Gizlilik Ayarı</h3>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">' +
+            '<span style="font-size:14px; color:var(--text-secondary);">Öğrenci soyadları şu an: <strong>' + (state.data.hideSurnames ? 'Gizli (örn. Ahmet K.)' : 'Açık (örn. Ahmet Kaya)') + '</strong></span>' +
+            '<button type="button" class="btn btn-sm" id="adminToggleSurnameBtn">' + (state.data.hideSurnames ? 'Soyadlarını Göster' : 'Soyadlarını Gizle') + '</button>' +
+            '</div>';
+        }
+
+        html += '</section>';
+        return html;
+      }
+
+      /* Export Self-Contained GitHub-Ready index.html With Current Data */
+      function exportStandaloneHtml() {
+        var docHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+        var serialized = JSON.stringify(state.data).replace(/<\/script/gi, '<\\/script');
+        var markerRegex = /\/\* EMBEDDED_DATA_START \*\/[\s\S]*?\/\* EMBEDDED_DATA_END \*\//;
+        var replacement = '/* EMBEDDED_DATA_START */\n      var EMBEDDED_DATA = ' + serialized + ';\n      /* EMBEDDED_DATA_END */';
+        var finalHtml = docHtml.replace(markerRegex, replacement);
+
+        // Ensure exported copy never keeps admin logged in automatically
+        var blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Güncel index.html indirildi. Doğrudan GitHub deponuza yükleyebilirsiniz.');
+      }
+
+      /* Main Render */
+      function renderMain() {
+        var container = document.getElementById('mainContent');
+        if (!container) return;
+        syncChrome();
+        renderGames();
+
+        var html = '';
+        switch (state.activeView) {
+          case 'tracking': html = renderTracking(); break;
+          case 'homework': html = renderHomework(); break;
+          case 'picker': html = renderPicker(); break;
+          case 'plans': html = renderPlans(); break;
+          case 'resources': html = renderResources(); break;
+          case 'admin': html = renderAdmin(); break;
+          default: html = renderOverview(); break;
+        }
+        container.innerHTML = html;
+      }
+
+      function navigate(view) {
+        state.activeView = view;
+        state.loginError = '';
+        var leftSidebar = document.getElementById('sidebarLeft');
+        if (leftSidebar) leftSidebar.classList.add('menu-closed');
+        renderMain();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* Söz Hakkı Animation */
+      function runRandomPicker() {
+        if (state.pickerAnimating) return;
+        var list = state.data.pickerStudents;
+        var pool = state.pickerOnlyRaised
+          ? list.filter(function (p) { return p.handUp && !p.called; })
+          : list.filter(function (p) { return !p.called; });
+
+        if (!pool.length) {
+          showToast(state.pickerOnlyRaised
+            ? 'Parmak kaldıran uygun öğrenci kalmadı.'
+            : 'Tüm öğrenciler söz aldı. Turu sıfırlayın.');
+          return;
+        }
+
+        state.pickerAnimating = true;
+        renderMain();
+
+        var ticks = 0;
+        var totalTicks = pool.length === 1 ? 6 : 16;
+        var finalPick = pool[Math.floor(Math.random() * pool.length)];
+
+        var timer = window.setInterval(function () {
+          ticks++;
+          var candidate = ticks >= totalTicks ? finalPick : pool[Math.floor(Math.random() * pool.length)];
+          state.pickerHighlightId = candidate.id;
+
+          var nameEl = document.getElementById('pickerSelectedName');
+          if (nameEl) {
+            nameEl.textContent = maskSurname(candidate.name, state.data.hideSurnames);
+          }
+
+          var tiles = document.querySelectorAll('[data-toggle-hand]');
+          tiles.forEach(function (tile) {
+            tile.classList.toggle('highlight', tile.getAttribute('data-toggle-hand') === candidate.id);
+          });
+
+          if (ticks >= totalTicks) {
+            window.clearInterval(timer);
+            state.pickerAnimating = false;
+            state.pickerHighlightId = null;
+            state.pickerSelectedId = finalPick.id;
+            renderMain();
+            showToast('Seçilen öğrenci: ' + maskSurname(finalPick.name, state.data.hideSurnames));
+          }
+        }, 75);
+      }
+
+      /* Attendance & Homework Cell Cycle */
+      function cycleTrackingCell(studentId, dayKey) {
+        if (!state.isAdmin) return;
+        var mode = state.trackingTab;
+        var bucket = mode === 'attendance' ? state.data.attendance : state.data.homeworkTrack;
+        var order = mode === 'attendance'
+          ? ['', 'present', 'absent', 'excused']
+          : ['', 'done', 'partial', 'missing'];
+
+        var weekKey = state.selectedWeek;
+        if (!bucket[weekKey]) bucket[weekKey] = {};
+        if (!bucket[weekKey][studentId]) bucket[weekKey][studentId] = {};
+
+        var current = bucket[weekKey][studentId][dayKey] || '';
+        var nextIdx = (order.indexOf(current) + 1) % order.length;
+        bucket[weekKey][studentId][dayKey] = order[nextIdx];
+        persistData();
+        cloudCall(mode === 'attendance' ? 'saveAttendanceRecord' : 'saveHomeworkTrackRecord', weekKey, studentId, bucket[weekKey][studentId]);
+        renderMain();
+      }
+
+      /* Event Delegation */
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        // Navigation
+        var navEl = target.closest('[data-nav]');
+        if (navEl) {
+          navigate(navEl.getAttribute('data-nav'));
+          return;
+        }
+
+        // Delete Game
+        var delGame = target.closest('[data-delete-game]');
+        if (delGame && state.isAdmin) {
+          var gid = delGame.getAttribute('data-delete-game');
+          state.data.games = state.data.games.filter(function (g) { return g.id !== gid; });
+          persistData();
+          cloudCall('deleteGame', gid);
+          renderMain();
+          showToast('Oyun kaldırıldı.');
+          return;
+        }
+
+        // Tracking tab
+        var trackTab = target.closest('[data-track-tab]');
+        if (trackTab) {
+          state.trackingTab = trackTab.getAttribute('data-track-tab');
+          renderMain();
+          return;
+        }
+
+        // Week navigation
+        if (target.closest('#prevWeekBtn')) {
+          state.selectedWeek = addDaysIso(state.selectedWeek, -7);
+          renderMain();
+          return;
+        }
+        if (target.closest('#nextWeekBtn')) {
+          state.selectedWeek = addDaysIso(state.selectedWeek, 7);
+          renderMain();
+          return;
+        }
+        if (target.closest('#thisWeekBtn')) {
+          state.selectedWeek = getMondayIso(new Date());
+          renderMain();
+          return;
+        }
+
+        // Toggle Surnames
+        if (target.closest('#toggleSurnameBtn') || target.closest('#adminToggleSurnameBtn')) {
+          state.data.hideSurnames = !state.data.hideSurnames;
+          persistData();
+          cloudCall('saveSettings', state.data.hideSurnames);
+          renderMain();
+          showToast(state.data.hideSurnames ? 'Soyadlar gizlendi.' : 'Soyadlar görünür yapıldı.');
+          return;
+        }
+
+        // Fill week positive
+        if (target.closest('#fillWeekBtn') && state.isAdmin) {
+          var isAtt = state.trackingTab === 'attendance';
+          var b = isAtt ? state.data.attendance : state.data.homeworkTrack;
+          var wk = state.selectedWeek;
+          if (!b[wk]) b[wk] = {};
+          state.data.students.forEach(function (st) {
+            if (!b[wk][st.id]) b[wk][st.id] = {};
+            DAYS.forEach(function (d) {
+              b[wk][st.id][d.key] = isAtt ? 'present' : 'done';
+            });
+          });
+          persistData();
+          cloudCall('saveWeekBatch', state.trackingTab, wk, state.data.students, isAtt ? 'present' : 'done');
+          renderMain();
+          showToast(isAtt ? 'Tüm hafta Geldi olarak işaretlendi.' : 'Tüm hafta Yaptı olarak işaretlendi.');
+          return;
+        }
+
+        // Cycle cell
+        var cellBtn = target.closest('[data-cycle-cell]');
+        if (cellBtn && state.isAdmin) {
+          var parts = cellBtn.getAttribute('data-cycle-cell').split('|');
+          cycleTrackingCell(parts[0], parts[1]);
+          return;
+        }
+
+        // Delete Student
+        var delSt = target.closest('[data-delete-student]');
+        if (delSt && state.isAdmin) {
+          var sid = delSt.getAttribute('data-delete-student');
+          state.data.students = state.data.students.filter(function (s) { return s.id !== sid; });
+          persistData();
+          cloudCall('deleteStudent', sid);
+          renderMain();
+          showToast('Öğrenci listeden kaldırıldı.');
+          return;
+        }
+
+        // Delete Homework
+        var delHw = target.closest('[data-delete-hw]');
+        if (delHw && state.isAdmin) {
+          var hid = delHw.getAttribute('data-delete-hw');
+          state.data.homeworks = state.data.homeworks.filter(function (h) { return h.id !== hid; });
+          persistData();
+          cloudCall('deleteHomework', hid);
+          renderMain();
+          showToast('Ödev silindi.');
+          return;
+        }
+
+        // Download .ics
+        var icsBtn = target.closest('[data-ics-hw]');
+        if (icsBtn) {
+          var hwId = icsBtn.getAttribute('data-ics-hw');
+          var foundHw = state.data.homeworks.find(function (h) { return h.id === hwId; });
+          if (foundHw) downloadHomeworkIcs(foundHw);
+          return;
+        }
+
+        // Söz Hakkı Delete Student
+        var delPicker = target.closest('[data-delete-picker]');
+        if (delPicker && state.isAdmin) {
+          e.stopPropagation();
+          var pid = delPicker.getAttribute('data-delete-picker');
+          state.data.pickerStudents = state.data.pickerStudents.filter(function (p) { return p.id !== pid; });
+          if (state.pickerSelectedId === pid) state.pickerSelectedId = null;
+          persistData();
+          cloudCall('deletePickerStudent', pid);
+          renderMain();
+          showToast('Öğrenci söz hakkı listesinden kaldırıldı.');
+          return;
+        }
+
+        // Söz Hakkı Toggle Hand
+        var toggleHand = target.closest('[data-toggle-hand]');
+        if (toggleHand && !state.pickerAnimating) {
+          var tid = toggleHand.getAttribute('data-toggle-hand');
+          var ps = state.data.pickerStudents.find(function (p) { return p.id === tid; });
+          if (ps) {
+            ps.handUp = !ps.handUp;
+            persistData();
+            cloudCall('updatePickerStudent', ps);
+            renderMain();
+          }
+          return;
+        }
+
+        // Söz Hakkı Mode
+        var pMode = target.closest('[data-picker-mode]');
+        if (pMode) {
+          state.pickerOnlyRaised = pMode.getAttribute('data-picker-mode') === 'raised';
+          renderMain();
+          return;
+        }
+
+        if (target.closest('#pickRandomBtn')) {
+          runRandomPicker();
+          return;
+        }
+
+        if (target.closest('#markCalledBtn') && state.pickerSelectedId) {
+          var sel = state.data.pickerStudents.find(function (p) { return p.id === state.pickerSelectedId; });
+          if (sel) {
+            sel.called = !sel.called;
+            if (sel.called) sel.handUp = false;
+            persistData();
+            cloudCall('updatePickerStudent', sel);
+            renderMain();
+            showToast(sel.called ? 'Öğrenci söz aldı olarak işaretlendi.' : 'Öğrenci tekrar seçilebilir.');
+          }
+          return;
+        }
+
+        if (target.closest('#randomHandsBtn')) {
+          state.data.pickerStudents.forEach(function (p) {
+            p.handUp = !p.called && Math.random() < 0.4;
+          });
+          persistData();
+          cloudCall('batchUpdatePickerStudents', state.data.pickerStudents);
+          renderMain();
+          showToast('Rastgele parmak kaldırma oluşturuldu.');
+          return;
+        }
+
+        if (target.closest('#lowerAllHandsBtn')) {
+          state.data.pickerStudents.forEach(function (p) { p.handUp = false; });
+          persistData();
+          cloudCall('batchUpdatePickerStudents', state.data.pickerStudents);
+          renderMain();
+          showToast('Tüm parmaklar indirildi.');
+          return;
+        }
+
+        if (target.closest('#resetRoundBtn')) {
+          state.data.pickerStudents.forEach(function (p) { p.called = false; });
+          state.pickerSelectedId = null;
+          persistData();
+          cloudCall('batchUpdatePickerStudents', state.data.pickerStudents);
+          renderMain();
+          showToast('Tur sıfırlandı.');
+          return;
+        }
+
+        // Delete Lesson Plan
+        var delPlan = target.closest('[data-delete-plan]');
+        if (delPlan && state.isAdmin) {
+          var plId = delPlan.getAttribute('data-delete-plan');
+          state.data.lessonPlans = state.data.lessonPlans.filter(function (p) { return p.id !== plId; });
+          persistData();
+          cloudCall('deleteLessonPlan', plId);
+          renderMain();
+          showToast('Ders planı silindi.');
+          return;
+        }
+
+        // Resource Filter
+        var resFilter = target.closest('[data-res-filter]');
+        if (resFilter) {
+          state.resourceFilter = resFilter.getAttribute('data-res-filter');
+          renderMain();
+          return;
+        }
+
+        // Pin/Delete Resource
+        var pinRes = target.closest('[data-pin-res]');
+        if (pinRes && state.isAdmin) {
+          var rid = pinRes.getAttribute('data-pin-res');
+          var rObj = state.data.resources.find(function (r) { return r.id === rid; });
+          if (rObj) {
+            rObj.pinned = !rObj.pinned;
+            persistData();
+            cloudCall('togglePinResource', rObj);
+            renderMain();
+            showToast(rObj.pinned ? 'Ana sayfada sabitlendi.' : 'Sabitleme kaldırıldı.');
+          }
+          return;
+        }
+
+        var delRes = target.closest('[data-delete-res]');
+        if (delRes && state.isAdmin) {
+          var dRid = delRes.getAttribute('data-delete-res');
+          state.data.resources = state.data.resources.filter(function (r) { return r.id !== dRid; });
+          persistData();
+          cloudCall('deleteResource', dRid);
+          renderMain();
+          showToast('Paylaşım silindi.');
+          return;
+        }
+
+        // Google Admin Sign-In / Sign-Out / Sync
+        if (target.closest('#googleAdminLoginBtn')) {
+          if (window.__PORTAL_CLOUD__ && window.__PORTAL_CLOUD__.signInWithGoogle) {
+            window.__PORTAL_CLOUD__.signInWithGoogle();
+          } else {
+            showToast('Firebase bağlantısı henüz hazır değil. İnternet bağlantınızı kontrol edin.');
+          }
+          return;
+        }
+
+        if (target.closest('#googleAdminLogoutBtn')) {
+          if (window.__PORTAL_CLOUD__ && window.__PORTAL_CLOUD__.signOutGoogle) {
+            window.__PORTAL_CLOUD__.signOutGoogle();
+          }
+          return;
+        }
+
+        if (target.closest('#syncCloudBtn') && state.isCloudAdmin) {
+          if (window.__PORTAL_CLOUD__ && window.__PORTAL_CLOUD__.seedCurrentDataToCloud) {
+            window.__PORTAL_CLOUD__.seedCurrentDataToCloud();
+          }
+          return;
+        }
+
+        // Admin Logout
+        if (target.closest('#adminLogoutBtn')) {
+          state.isAdmin = false;
+          safeRemoveStorage(ADMIN_SESSION_KEY);
+          if (state.isCloudAdmin && window.__PORTAL_CLOUD__ && window.__PORTAL_CLOUD__.signOutGoogle) {
+            window.__PORTAL_CLOUD__.signOutGoogle();
+          }
+          renderMain();
+          showToast('Yönetici çıkış yaptı.');
+          return;
+        }
+
+        // Export Standalone HTML
+        if (target.closest('#exportHtmlBtn') && state.isAdmin) {
+          exportStandaloneHtml();
+          return;
+        }
+
+        // Export JSON
+        if (target.closest('#exportJsonBtn') && state.isAdmin) {
+          var jsonBlob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json;charset=utf-8' });
+          var jsonUrl = URL.createObjectURL(jsonBlob);
+          var a = document.createElement('a');
+          a.href = jsonUrl;
+          a.download = 'burak-turgut-portal-yedek.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(jsonUrl);
+          showToast('JSON yedeği indirildi.');
+          return;
+        }
+
+        // Reset Defaults
+        if (target.closest('#resetDataBtn') && state.isAdmin) {
+          state.data = buildDefaultData();
+          persistData();
+          renderMain();
+          showToast('Portal varsayılan verilere döndürüldü.');
+          return;
+        }
+      });
+
+      /* Form Submissions */
+      document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form) return;
+
+        // Add Game
+        if (form.id === 'addGameForm') {
+          e.preventDefault();
+          if (!state.isAdmin) return;
+          var gTitle = document.getElementById('gameTitleInput').value.trim();
+          var gUrl = sanitizeUrl(document.getElementById('gameUrlInput').value);
+          if (!gTitle || !gUrl) {
+            showToast('Lütfen geçerli bir oyun adı ve bağlantısı girin.');
+            return;
+          }
+          var newGame = { id: uid('game'), title: gTitle, url: gUrl };
+          state.data.games.unshift(newGame);
+          persistData();
+          cloudCall('saveGame', newGame);
+          form.reset();
+          renderMain();
+          showToast('Oyun eklendi: ' + gTitle);
+          return;
+        }
+
+        // Admin Login
+        if (form.id === 'adminLoginForm') {
+          e.preventDefault();
+          var user = document.getElementById('loginUsername').value.trim();
+          var pass = document.getElementById('loginPassword').value;
+          if (user === ADMIN_USER && pass === ADMIN_PASS) {
+            state.isAdmin = true;
+            state.loginError = '';
+            safeWriteStorage(ADMIN_SESSION_KEY, '1');
+            renderMain();
+            showToast('Hoş geldiniz, Burak Öğretmenim.');
+          } else {
+            state.loginError = 'Kullanıcı adı veya şifre hatalı. Lütfen tekrar deneyin.';
+            renderMain();
+          }
+          return;
+        }
+
+        // Add Tracking Student
+        if (form.id === 'addStudentForm') {
+          e.preventDefault();
+          if (!state.isAdmin) return;
+          var sName = document.getElementById('newStudentName').value.trim();
+          if (!sName) return;
+          var newSt = { id: uid('s'), name: sName };
+          var newOrder = state.data.students.length;
+          state.data.students.push(newSt);
+          persistData();
+          cloudCall('saveStudent', newSt, newOrder);
+          renderMain();
+          showToast('Öğrenci eklendi.');
+          return;
+        }
+
+        // Add Picker Student
+        if (form.id === 'addPickerStudentForm') {
+          e.preventDefault();
+          if (!state.isAdmin) return;
+          var pName = document.getElementById('newPickerName').value.trim();
+          if (!pName) return;
+          var newPs = { id: uid('p'), name: pName, handUp: false, called: false };
+          state.data.pickerStudents.push(newPs);
+          persistData();
+          cloudCall('createPickerStudent', newPs);
+          renderMain();
+          showToast('Söz hakkı listesine eklendi.');
+          return;
+        }
+
+        // Add Homework
+        if (form.id === 'addHomeworkForm') {
+          e.preventDefault();
+          if (!state.isAdmin) return;
+          var hwTitle = document.getElementById('hwTitleInput').value.trim();
+          var hwSubject = document.getElementById('hwSubjectInput').value.trim();
+          var hwDate = document.getElementById('hwDateInput').value;
+          var hwTime = document.getElementById('hwTimeInput').value || '17:00';
+          var hwDesc = document.getElementById('hwDescInput').value.trim();
+          if (!hwTitle || !hwDate) return;
+          var newHw = {
+            id: uid('hw'),
+            title: hwTitle,
+            subject: hwSubject || 'Genel',
+            description: hwDesc,
+            dueDate: hwDate,
+            dueTime: hwTime
+          };
+          state.data.homeworks.unshift(newHw);
+          persistData();
+          cloudCall('saveHomework', newHw);
+          renderMain();
+          showToast('Ödev eklendi.');
+          return;
+        }
+
+        // Add Lesson Plan
+        if (form.id === 'addPlanForm') {
+          e.preventDefault();
+          if (!state.isAdmin) return;
+          var week = document.getElementById('planWeekInput').value.trim();
+          var day = document.getElementById('planDayInput').value;
+          var subject = document.getElementById('planSubjectInput').value.trim();
+          var objectives = document.getElementById('planObjectivesInput').value.trim();
+          var description = document.getElementById('planDescInput').value.trim();
+          var fileInput = document.getElementById('planFileInput');
+          var file = fileInput && fileInput.files && fileInput.files[0];
+
+          if (!subject) return;
+
+          var finishSave = function (fName, fType, fData) {
+            var newPlan = {
+              id: uid('lp'),
+              weekLabel: week || formatWeekRange(state.selectedWeek),
+              day: day,
+              subject: subject,
+              objectives: objectives,
+              description: description,
+              fileName: fName || '',
+              fileType: fType || '',
+              fileData: fData || ''
+            };
+            state.data.lessonPlans.unshift(newPlan);
+            persistData();
+            cloudCall('saveLessonPlan', newPlan);
+            renderMain();
+            showToast('Ders planı kaydedildi.');
+          };
+
+          if (file) {
+            if (file.size > MAX_FILE_BYTES) {
+              showToast('Dosya boyutu 350 KB sınırını aşıyor. Lütfen daha küçük bir dosya seçin veya Kaynaklar bölümünden link ekleyin.');
+              return;
+            }
+            var reader = new FileReader();
+            reader.onload = function () {
+              finishSave(file.name, file.type, String(reader.result || ''));
+            };
+            reader.onerror = function () {
+              showToast('Dosya okunamadı.');
+            };
+            reader.readAsDataURL(file);
+          } else {
+            finishSave('', '', '');
+          }
+          return;
+        }
+
+        // Add Resource / Note / Message
+        if (form.id === 'addResourceForm') {
+          e.preventDefault();
+          if (!state.isAdmin) return;
+          var rType = document.getElementById('resTypeInput').value;
+          var rTitle = document.getElementById('resTitleInput').value.trim();
+          var rawUrl = document.getElementById('resUrlInput').value.trim();
+          var rUrl = rawUrl ? sanitizeUrl(rawUrl) : '';
+          var rContent = document.getElementById('resContentInput').value.trim();
+          var rPinned = Boolean(document.getElementById('resPinnedInput').checked);
+          if (!rTitle || !rContent) return;
+          if (rawUrl && !rUrl) {
+            showToast('Lütfen geçerli bir https:// veya http:// bağlantısı girin.');
+            return;
+          }
+          var newRes = {
+            id: uid('res'),
+            type: rType,
+            title: rTitle,
+            url: rUrl,
+            content: rContent,
+            date: formatDateIso(new Date()),
+            pinned: rPinned
+          };
+          state.data.resources.unshift(newRes);
+          persistData();
+          cloudCall('createResource', newRes);
+          renderMain();
+          showToast('Paylaşım eklendi.');
+        }
+      });
+
+      /* File Input Listener for JSON Backup Import */
+      document.addEventListener('change', function (e) {
+        var el = e.target;
+        if (!el || el.id !== 'importJsonInput' || !state.isAdmin) return;
+        var file = el.files && el.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || ''));
+            state.data = normalizeData(parsed);
+            persistData();
+            renderMain();
+            showToast('JSON yedeği başarıyla yüklendi.');
+          } catch (err) {
+            showToast('Geçersiz yedek dosyası.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      /* Keyboard accessibility for picker tiles */
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var tile = e.target && e.target.closest ? e.target.closest('[data-toggle-hand]') : null;
+        if (tile && !e.target.closest('button')) {
+          e.preventDefault();
+          tile.click();
+        }
+      });
+
+      /* Boot Sequence */
+      function init() {
+        try {
+          buildTurkishFlag();
+          buildClockTicks();
+          updateClock();
+          window.setInterval(updateClock, 1000);
+          renderQuote();
+
+          var brandBtn = document.getElementById('brandHomeBtn');
+          if (brandBtn) brandBtn.addEventListener('click', function () { navigate('overview'); });
+
+          var nextQuoteBtn = document.getElementById('nextQuoteBtn');
+          if (nextQuoteBtn) nextQuoteBtn.addEventListener('click', nextRandomQuote);
+
+          var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+          if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function () {
+              var side = document.getElementById('sidebarLeft');
+              if (side) side.classList.toggle('menu-closed');
+            });
+          }
+
+          renderMain();
+        } catch (err) {
+          var main = document.getElementById('mainContent');
+          if (main) {
+            main.innerHTML =
+              '<div class="panel"><div class="notice notice-error">' +
+              'Sayfa başlatılırken bir hata oluştu. Lütfen sayfayı yenileyin.' +
+              '</div></div>';
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+  <!-- Firebase Firestore & Google Admin Sync (Zero-Build CDN ESM — degrades cleanly offline/file://) -->
+  <script type="module">
+    const firebaseConfig = {
+      projectId: "centering-charge-34cnq",
+      appId: "1:70692368609:web:5959a377022c3ad72887a0",
+      apiKey: "AIzaSyCW7mJbxc_f5KwycLxYrEtzFP090P6TRbc",
+      authDomain: "centering-charge-34cnq.firebaseapp.com",
+      firestoreDatabaseId: "ai-studio-burakturgutretme-ec255063-6a48-4fbb-8a84-a2b14c62f73b",
+      storageBucket: "centering-charge-34cnq.firebasestorage.app",
+      messagingSenderId: "70692368609",
+      measurementId: "",
+      oAuthClientId: "70692368609-8c01ej25341k45jg55uq11og0vdmlg7h.apps.googleusercontent.com",
+      recaptchaSiteKey: ""
+    };
+
+    const ADMIN_EMAIL = 'dudumi53@gmail.com';
+    const OperationType = {
+      CREATE: 'create',
+      UPDATE: 'update',
+      DELETE: 'delete',
+      LIST: 'list',
+      GET: 'get',
+      WRITE: 'write'
+    };
+
+    const bridge = window.__PORTAL_BRIDGE__;
+
+    function sanitizeId(raw) {
+      const cleaned = String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128);
+      return cleaned || ('id_' + Date.now().toString(36));
+    }
+
+    function trunc(val, maxLen) {
+      return String(val == null ? '' : val).slice(0, maxLen);
+    }
+
+    function safeHttpUrl(val, allowEmpty) {
+      const s = String(val || '').trim();
+      if (!s) return allowEmpty ? '' : 'https://example.com';
+      if (/^https?:\/\//i.test(s)) return s.slice(0, 300);
+      return allowEmpty ? '' : ('https://' + s).slice(0, 300);
+    }
+
+    try {
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js')
+      ]);
+
+      const { initializeApp } = appMod;
+      const { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } = authMod;
+      const {
+        getFirestore,
+        doc,
+        getDoc,
+        getDocFromServer,
+        getDocs,
+        setDoc,
+        updateDoc,
+        deleteDoc,
+        collection,
+        query,
+        limit,
+        writeBatch,
+        serverTimestamp
+      } = fsMod;
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+      const googleProvider = new GoogleAuthProvider();
+
+      function handleFirestoreError(error, operationType, path) {
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: auth.currentUser?.uid || null,
+            email: auth.currentUser?.email || null,
+            emailVerified: auth.currentUser?.emailVerified ?? null,
+            isAnonymous: auth.currentUser?.isAnonymous ?? null,
+            tenantId: auth.currentUser?.tenantId || null,
+            providerInfo: (auth.currentUser?.providerData || []).map((provider) => ({
+              providerId: provider.providerId || null,
+              email: provider.email || null
+            }))
+          },
+          operationType,
+          path: path || null
+        };
+        console.error('Firestore Error: ', JSON.stringify(errInfo));
+        throw new Error(JSON.stringify(errInfo));
+      }
+
+      async function testConnection() {
+        try {
+          await getDocFromServer(doc(db, 'test', 'connection'));
+        } catch (error) {
+          if (error instanceof Error && error.message.includes('the client is offline')) {
+            console.error('Please check your Firebase configuration.');
+            bridge?.setCloudStatus('Çevrimdışı mod (yerel veriler gösteriliyor)');
+          }
+        }
+      }
+
+      function isVerifiedAdminUser(user) {
+        return Boolean(user && user.emailVerified && user.email === ADMIN_EMAIL);
+      }
+
+      async function loadFromCloud() {
+        try {
+          const [
+            settingsSnap,
+            studentsSnap,
+            attSnap,
+            hwTrackSnap,
+            gamesSnap,
+            homeworksSnap,
+            pickerSnap,
+            plansSnap,
+            resourcesSnap
+          ] = await Promise.all([
+            getDoc(doc(db, 'settings', 'portal')).catch((err) => handleFirestoreError(err, OperationType.GET, 'settings/portal')),
+            getDocs(query(collection(db, 'students'), limit(200))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'students')),
+            getDocs(query(collection(db, 'attendanceRecords'), limit(200))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'attendanceRecords')),
+            getDocs(query(collection(db, 'homeworkTrackRecords'), limit(200))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'homeworkTrackRecords')),
+            getDocs(query(collection(db, 'games'), limit(100))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'games')),
+            getDocs(query(collection(db, 'homeworks'), limit(100))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'homeworks')),
+            getDocs(query(collection(db, 'pickerStudents'), limit(200))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'pickerStudents')),
+            getDocs(query(collection(db, 'lessonPlans'), limit(100))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'lessonPlans')),
+            getDocs(query(collection(db, 'resources'), limit(150))).catch((err) => handleFirestoreError(err, OperationType.LIST, 'resources'))
+          ]);
+
+          const hasCloudData =
+            settingsSnap.exists() ||
+            !studentsSnap.empty ||
+            !gamesSnap.empty ||
+            !homeworksSnap.empty ||
+            !pickerSnap.empty ||
+            !plansSnap.empty ||
+            !resourcesSnap.empty;
+
+          if (!hasCloudData) {
+            bridge?.setCloudStatus('Firebase bağlı · Buluta ilk veriler henüz yüklenmedi');
+            return;
+          }
+
+          const attendance = {};
+          attSnap.forEach((d) => {
+            const v = d.data();
+            if (!attendance[v.weekKey]) attendance[v.weekKey] = {};
+            attendance[v.weekKey][v.studentId] = {
+              mon: v.mon || '',
+              tue: v.tue || '',
+              wed: v.wed || '',
+              thu: v.thu || '',
+              fri: v.fri || ''
+            };
+          });
+
+          const homeworkTrack = {};
+          hwTrackSnap.forEach((d) => {
+            const v = d.data();
+            if (!homeworkTrack[v.weekKey]) homeworkTrack[v.weekKey] = {};
+            homeworkTrack[v.weekKey][v.studentId] = {
+              mon: v.mon || '',
+              tue: v.tue || '',
+              wed: v.wed || '',
+              thu: v.thu || '',
+              fri: v.fri || ''
+            };
+          });
+
+          const students = studentsSnap.docs
+            .map((d) => ({ id: d.id, name: d.data().name, order: d.data().order ?? 0 }))
+            .sort((a, b) => a.order - b.order)
+            .map(({ id, name }) => ({ id, name }));
+
+          const games = gamesSnap.docs.map((d) => ({ id: d.id, title: d.data().title, url: d.data().url }));
+          const homeworks = homeworksSnap.docs.map((d) => ({
+            id: d.id,
+            title: d.data().title,
+            subject: d.data().subject,
+            description: d.data().description,
+            dueDate: d.data().dueDate,
+            dueTime: d.data().dueTime
+          }));
+          const pickerStudents = pickerSnap.docs.map((d) => ({
+            id: d.id,
+            name: d.data().name,
+            handUp: Boolean(d.data().handUp),
+            called: Boolean(d.data().called)
+          }));
+          const lessonPlans = plansSnap.docs.map((d) => ({
+            id: d.id,
+            weekLabel: d.data().weekLabel,
+            day: d.data().day,
+            subject: d.data().subject,
+            objectives: d.data().objectives,
+            description: d.data().description,
+            fileName: d.data().fileName,
+            fileType: d.data().fileType,
+            fileData: d.data().fileData
+          }));
+          const resources = resourcesSnap.docs.map((d) => ({
+            id: d.id,
+            type: d.data().type,
+            title: d.data().title,
+            content: d.data().content,
+            url: d.data().url,
+            date: d.data().date,
+            pinned: Boolean(d.data().pinned)
+          }));
+
+          const payload = { games, homeworks, lessonPlans, resources };
+          if (settingsSnap.exists()) payload.hideSurnames = Boolean(settingsSnap.data().hideSurnames);
+          if (students.length) payload.students = students;
+          if (Object.keys(attendance).length) payload.attendance = attendance;
+          if (Object.keys(homeworkTrack).length) payload.homeworkTrack = homeworkTrack;
+          if (pickerStudents.length) payload.pickerStudents = pickerStudents;
+
+          bridge?.applyCloudData(payload);
+          bridge?.setCloudStatus('Firebase bulut verileri ile senkronize');
+        } catch (err) {
+          console.warn('Bulut okuma atlandı:', err);
+          bridge?.setCloudStatus('Yerel modda çalışıyor');
+        }
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (isVerifiedAdminUser(user)) {
+          bridge?.setCloudAdmin({ uid: user.uid, email: user.email, isAdmin: true });
+          bridge?.setCloudStatus('Firebase yönetici oturumu açık (' + user.email + ')');
+        } else if (user) {
+          bridge?.setCloudAdmin({ uid: user.uid, email: user.email, isAdmin: false });
+          bridge?.showToast('Bu Google hesabı yönetici yetkisine sahip değil.');
+        } else {
+          bridge?.setCloudAdmin(null);
+        }
+      });
+
+      function requireUid() {
+        const uid = auth.currentUser?.uid;
+        if (!uid || !isVerifiedAdminUser(auth.currentUser)) {
+          throw new Error('Bulut kaydı için doğrulanmış Google yönetici girişi gerekli.');
+        }
+        return uid;
+      }
+
+      window.__PORTAL_CLOUD__ = {
+        async signInWithGoogle() {
+          try {
+            const cred = await signInWithPopup(auth, googleProvider);
+            if (isVerifiedAdminUser(cred.user)) {
+              bridge?.showToast('Google ile bulut yönetici girişi başarılı.');
+              await loadFromCloud();
+            } else {
+              await signOut(auth);
+              bridge?.showToast('Yalnızca yetkili öğretmen hesabı buluta yazabilir.');
+            }
+          } catch (err) {
+            console.error('Google giriş hatası:', err);
+            bridge?.showToast('Google girişi tamamlanamadı. Pencere engelini kontrol edin.');
+          }
+        },
+        async signOutGoogle() {
+          try {
+            await signOut(auth);
+            bridge?.showToast('Google bulut oturumu kapatıldı.');
+          } catch (err) {
+            console.error(err);
+          }
+        },
+        async saveSettings(hideSurnames) {
+          const uid = requireUid();
+          try {
+            await setDoc(doc(db, 'settings', 'portal'), {
+              hideSurnames: Boolean(hideSurnames),
+              ownerId: uid,
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.WRITE, 'settings/portal');
+          }
+        },
+        async saveStudent(student, order) {
+          const uid = requireUid();
+          const id = sanitizeId(student.id);
+          try {
+            await setDoc(doc(db, 'students', id), {
+              name: trunc(student.name, 60),
+              order: Math.max(0, Math.min(500, Number(order) || 0)),
+              ownerId: uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, 'students/' + id);
+          }
+        },
+        async deleteStudent(id) {
+          requireUid();
+          const sid = sanitizeId(id);
+          try {
+            await deleteDoc(doc(db, 'students', sid));
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, 'students/' + sid);
+          }
+        },
+        async saveAttendanceRecord(weekKey, studentId, row) {
+          const uid = requireUid();
+          const sid = sanitizeId(studentId);
+          const recId = sanitizeId(weekKey + '_' + sid);
+          try {
+            await setDoc(doc(db, 'attendanceRecords', recId), {
+              weekKey,
+              studentId: sid,
+              mon: row.mon || '',
+              tue: row.tue || '',
+              wed: row.wed || '',
+              thu: row.thu || '',
+              fri: row.fri || '',
+              ownerId: uid,
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.WRITE, 'attendanceRecords/' + recId);
+          }
+        },
+        async saveHomeworkTrackRecord(weekKey, studentId, row) {
+          const uid = requireUid();
+          const sid = sanitizeId(studentId);
+          const recId = sanitizeId(weekKey + '_' + sid);
+          try {
+            await setDoc(doc(db, 'homeworkTrackRecords', recId), {
+              weekKey,
+              studentId: sid,
+              mon: row.mon || '',
+              tue: row.tue || '',
+              wed: row.wed || '',
+              thu: row.thu || '',
+              fri: row.fri || '',
+              ownerId: uid,
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.WRITE, 'homeworkTrackRecords/' + recId);
+          }
+        },
+        async saveWeekBatch(mode, weekKey, students, statusVal) {
+          const uid = requireUid();
+          const colName = mode === 'attendance' ? 'attendanceRecords' : 'homeworkTrackRecords';
+          const batch = writeBatch(db);
+          students.forEach((st) => {
+            const sid = sanitizeId(st.id);
+            const recId = sanitizeId(weekKey + '_' + sid);
+            batch.set(doc(db, colName, recId), {
+              weekKey,
+              studentId: sid,
+              mon: statusVal,
+              tue: statusVal,
+              wed: statusVal,
+              thu: statusVal,
+              fri: statusVal,
+              ownerId: uid,
+              updatedAt: serverTimestamp()
+            });
+          });
+          try {
+            await batch.commit();
+          } catch (err) {
+            handleFirestoreError(err, OperationType.WRITE, colName);
+          }
+        },
+        async saveGame(game) {
+          const uid = requireUid();
+          const id = sanitizeId(game.id);
+          try {
+            await setDoc(doc(db, 'games', id), {
+              title: trunc(game.title, 60),
+              url: safeHttpUrl(game.url, false),
+              ownerId: uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, 'games/' + id);
+          }
+        },
+        async deleteGame(id) {
+          requireUid();
+          const gid = sanitizeId(id);
+          try {
+            await deleteDoc(doc(db, 'games', gid));
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, 'games/' + gid);
+          }
+        },
+        async saveHomework(hw) {
+          const uid = requireUid();
+          const id = sanitizeId(hw.id);
+          try {
+            await setDoc(doc(db, 'homeworks', id), {
+              title: trunc(hw.title, 100),
+              subject: trunc(hw.subject || 'Genel', 40),
+              description: trunc(hw.description || '', 800),
+              dueDate: String(hw.dueDate),
+              dueTime: String(hw.dueTime || '17:00').slice(0, 5),
+              ownerId: uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, 'homeworks/' + id);
+          }
+        },
+        async deleteHomework(id) {
+          requireUid();
+          const hid = sanitizeId(id);
+          try {
+            await deleteDoc(doc(db, 'homeworks', hid));
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, 'homeworks/' + hid);
+          }
+        },
+        async createPickerStudent(ps) {
+          const uid = requireUid();
+          const id = sanitizeId(ps.id);
+          try {
+            await setDoc(doc(db, 'pickerStudents', id), {
+              name: trunc(ps.name, 60),
+              handUp: Boolean(ps.handUp),
+              called: Boolean(ps.called),
+              ownerId: uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, 'pickerStudents/' + id);
+          }
+        },
+        async updatePickerStudent(ps) {
+          requireUid();
+          const id = sanitizeId(ps.id);
+          try {
+            await updateDoc(doc(db, 'pickerStudents', id), {
+              handUp: Boolean(ps.handUp),
+              called: Boolean(ps.called),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.UPDATE, 'pickerStudents/' + id);
+          }
+        },
+        async batchUpdatePickerStudents(list) {
+          requireUid();
+          const batch = writeBatch(db);
+          list.forEach((ps) => {
+            const id = sanitizeId(ps.id);
+            batch.update(doc(db, 'pickerStudents', id), {
+              handUp: Boolean(ps.handUp),
+              called: Boolean(ps.called),
+              updatedAt: serverTimestamp()
+            });
+          });
+          try {
+            await batch.commit();
+          } catch (err) {
+            handleFirestoreError(err, OperationType.UPDATE, 'pickerStudents');
+          }
+        },
+        async deletePickerStudent(id) {
+          requireUid();
+          const pid = sanitizeId(id);
+          try {
+            await deleteDoc(doc(db, 'pickerStudents', pid));
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, 'pickerStudents/' + pid);
+          }
+        },
+        async saveLessonPlan(pl) {
+          const uid = requireUid();
+          const id = sanitizeId(pl.id);
+          try {
+            await setDoc(doc(db, 'lessonPlans', id), {
+              weekLabel: trunc(pl.weekLabel, 60),
+              day: pl.day,
+              subject: trunc(pl.subject, 100),
+              objectives: trunc(pl.objectives || '', 300),
+              description: trunc(pl.description || '', 1500),
+              fileName: trunc(pl.fileName || '', 150),
+              fileType: trunc(pl.fileType || '', 100),
+              fileData: trunc(pl.fileData || '', 500000),
+              ownerId: uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, 'lessonPlans/' + id);
+          }
+        },
+        async deleteLessonPlan(id) {
+          requireUid();
+          const plId = sanitizeId(id);
+          try {
+            await deleteDoc(doc(db, 'lessonPlans', plId));
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, 'lessonPlans/' + plId);
+          }
+        },
+        async createResource(res) {
+          const uid = requireUid();
+          const id = sanitizeId(res.id);
+          try {
+            await setDoc(doc(db, 'resources', id), {
+              type: res.type,
+              title: trunc(res.title, 100),
+              content: trunc(res.content, 1500),
+              url: safeHttpUrl(res.url, true),
+              date: String(res.date),
+              pinned: Boolean(res.pinned),
+              ownerId: uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, 'resources/' + id);
+          }
+        },
+        async togglePinResource(res) {
+          requireUid();
+          const id = sanitizeId(res.id);
+          try {
+            await updateDoc(doc(db, 'resources', id), {
+              pinned: Boolean(res.pinned),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.UPDATE, 'resources/' + id);
+          }
+        },
+        async deleteResource(id) {
+          requireUid();
+          const rid = sanitizeId(id);
+          try {
+            await deleteDoc(doc(db, 'resources', rid));
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, 'resources/' + rid);
+          }
+        },
+        async seedCurrentDataToCloud() {
+          const uid = requireUid();
+          const data = bridge.getData();
+          bridge.setCloudStatus('Veriler Firebase buluta yükleniyor...');
+          try {
+            // Phase 1: Settings + Students (must commit before attendance/homeworkTrack due to exists() rule)
+            const phase1 = writeBatch(db);
+            phase1.set(doc(db, 'settings', 'portal'), {
+              hideSurnames: Boolean(data.hideSurnames),
+              ownerId: uid,
+              updatedAt: serverTimestamp()
+            });
+            data.students.forEach((st, idx) => {
+              phase1.set(doc(db, 'students', sanitizeId(st.id)), {
+                name: trunc(st.name, 60),
+                order: idx,
+                ownerId: uid,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            });
+            await phase1.commit();
+
+            // Phase 2: All remaining classroom records
+            const phase2 = writeBatch(db);
+            const studentIds = new Set(data.students.map((s) => sanitizeId(s.id)));
+
+            Object.keys(data.attendance || {}).forEach((wk) => {
+              const rowMap = data.attendance[wk] || {};
+              Object.keys(rowMap).forEach((sid) => {
+                const cleanSid = sanitizeId(sid);
+                if (!studentIds.has(cleanSid)) return;
+                const r = rowMap[sid] || {};
+                phase2.set(doc(db, 'attendanceRecords', sanitizeId(wk + '_' + cleanSid)), {
+                  weekKey: wk,
+                  studentId: cleanSid,
+                  mon: r.mon || '',
+                  tue: r.tue || '',
+                  wed: r.wed || '',
+                  thu: r.thu || '',
+                  fri: r.fri || '',
+                  ownerId: uid,
+                  updatedAt: serverTimestamp()
+                });
+              });
+            });
+
+            Object.keys(data.homeworkTrack || {}).forEach((wk) => {
+              const rowMap = data.homeworkTrack[wk] || {};
+              Object.keys(rowMap).forEach((sid) => {
+                const cleanSid = sanitizeId(sid);
+                if (!studentIds.has(cleanSid)) return;
+                const r = rowMap[sid] || {};
+                phase2.set(doc(db, 'homeworkTrackRecords', sanitizeId(wk + '_' + cleanSid)), {
+                  weekKey: wk,
+                  studentId: cleanSid,
+                  mon: r.mon || '',
+                  tue: r.tue || '',
+                  wed: r.wed || '',
+                  thu: r.thu || '',
+                  fri: r.fri || '',
+                  ownerId: uid,
+                  updatedAt: serverTimestamp()
+                });
+              });
+            });
+
+            (data.games || []).forEach((g) => {
+              phase2.set(doc(db, 'games', sanitizeId(g.id)), {
+                title: trunc(g.title, 60),
+                url: safeHttpUrl(g.url, false),
+                ownerId: uid,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            });
+
+            (data.homeworks || []).forEach((hw) => {
+              phase2.set(doc(db, 'homeworks', sanitizeId(hw.id)), {
+                title: trunc(hw.title, 100),
+                subject: trunc(hw.subject || 'Genel', 40),
+                description: trunc(hw.description || '', 800),
+                dueDate: String(hw.dueDate),
+                dueTime: String(hw.dueTime || '17:00').slice(0, 5),
+                ownerId: uid,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            });
+
+            (data.pickerStudents || []).forEach((ps) => {
+              phase2.set(doc(db, 'pickerStudents', sanitizeId(ps.id)), {
+                name: trunc(ps.name, 60),
+                handUp: Boolean(ps.handUp),
+                called: Boolean(ps.called),
+                ownerId: uid,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            });
+
+            (data.lessonPlans || []).forEach((pl) => {
+              phase2.set(doc(db, 'lessonPlans', sanitizeId(pl.id)), {
+                weekLabel: trunc(pl.weekLabel, 60),
+                day: pl.day,
+                subject: trunc(pl.subject, 100),
+                objectives: trunc(pl.objectives || '', 300),
+                description: trunc(pl.description || '', 1500),
+                fileName: trunc(pl.fileName || '', 150),
+                fileType: trunc(pl.fileType || '', 100),
+                fileData: trunc(pl.fileData || '', 500000),
+                ownerId: uid,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            });
+
+            (data.resources || []).forEach((res) => {
+              phase2.set(doc(db, 'resources', sanitizeId(res.id)), {
+                type: res.type,
+                title: trunc(res.title, 100),
+                content: trunc(res.content, 1500),
+                url: safeHttpUrl(res.url, true),
+                date: String(res.date),
+                pinned: Boolean(res.pinned),
+                ownerId: uid,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            });
+
+            await phase2.commit();
+            bridge.setCloudStatus('Tüm veriler Firebase bulut veritabanına başarıyla eşitlendi');
+            bridge.showToast('Tüm veriler Firebase veritabanına kaydedildi.');
+          } catch (err) {
+            bridge.setCloudStatus('Bulut yükleme sırasında hata oluştu');
+            handleFirestoreError(err, OperationType.WRITE, 'batch_sync');
+          }
+        }
+      };
+
+      testConnection();
+      loadFromCloud();
+    } catch (err) {
+      console.warn('Firebase CDN yüklenemedi; yerel mod aktif:', err);
+      bridge?.setCloudStatus('Yerel mod aktif (çevrimdışı veya kısıtlı ağ)');
+    }
+  </script>
+</body>
+</html>
