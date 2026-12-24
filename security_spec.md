@@ -1,4 +1,4 @@
-# Security Specification — Burak Turgut Öğretmen Portalı
+# Security Specification — Duygu Gözütok Öğretmen Portalı
 
 ## 1. Data Invariants
 1. **Default-Deny Baseline**: Every unspecified Firestore path denies both `read` and `write`.

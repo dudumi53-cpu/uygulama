@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Burak Turgut Öğretmen Portalı</title>
+  <title>Duygu Gözütok Öğretmen Portalı</title>
   <meta name="description" content="Öğrenci takibi, haftalık ödevler, Google Takvim entegrasyonu, söz hakkı seçici, ders planları, kaynaklar ve oyun alanı içeren HTML sınıf portalı." />
-  <meta property="og:title" content="Burak Turgut Öğretmen Portalı" />
+  <meta property="og:title" content="Duygu Gözütok Öğretmen Portalı" />
   <meta property="og:description" content="Öğrenci takibi, haftalık ödevler, Google Takvim entegrasyonu, söz hakkı seçici, ders planları, kaynaklar ve oyun alanı." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -1210,8 +1210,8 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button type="button" class="brand" id="brandHomeBtn" aria-label="Burak Turgut Öğretmen Portalı Ana Sayfa">
-        Burak Turgut
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Duygu Gözütok Öğretmen Portalı Ana Sayfa">
+        Duygu Gözütok
       </button>
 
       <nav class="topbar-nav" aria-label="Üst Menü">
@@ -1334,7 +1334,7 @@
           <div class="flag-cloth" id="turkishFlagCloth"></div>
         </div>
         <div>
-          <h1 class="hero-title">Burak Turgut Öğretmen Portalı</h1>
+          <h1 class="hero-title">Duygu Gözütok Öğretmen Portalı</h1>
           <p class="hero-subtitle">Haftalık öğrenci takibi, ödev takvimi, ders planları, söz hakkı seçici ve sınıf kaynakları tek ekranda.</p>
         </div>
         <div class="hero-meta">
@@ -1389,7 +1389,7 @@
   </main>
 
   <footer class="footer">
-    <span>Burak Turgut Öğretmen Portalı · Sınıf içi eğitim materyalleri ve takip sistemi</span>
+    <span>Duygu Gözütok Öğretmen Portalı · Sınıf içi eğitim materyalleri ve takip sistemi</span>
     <span id="footerStorageInfo">Veriler tarayıcı hafızasında güvenle saklanır</span>
   </footer>
 
@@ -1969,7 +1969,7 @@
           action: 'TEMPLATE',
           text: (hw.subject ? hw.subject + ' Ödevi: ' : 'Ödev: ') + hw.title,
           dates: fmtLocal(start) + '/' + fmtLocal(end),
-          details: (hw.description || 'Ödev teslim hatırlatması.') + '\n\nBurak Turgut Öğretmen Portalı',
+          details: (hw.description || 'Ödev teslim hatırlatması.') + '\n\nDuygu Gözütok Öğretmen Portalı',
           location: 'Sınıf / Okul'
         });
 
@@ -2003,9 +2003,9 @@
         var ics = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//Burak Turgut Ogretmen Portali//TR',
+          'PRODID:-//Duygu Gozutok Ogretmen Portali//TR',
           'BEGIN:VEVENT',
-          'UID:' + hw.id + '@burakturgutportal',
+          'UID:' + hw.id + '@duygugozutokportal',
           'DTSTART:' + fmt(start),
           'DTEND:' + fmt(end),
           'SUMMARY:' + escIcs((hw.subject ? hw.subject + ' Ödevi: ' : 'Ödev: ') + hw.title),
@@ -2043,7 +2043,7 @@
         if (heroRole) {
           heroRole.textContent = state.isCloudAdmin
             ? 'Bulut Yönetici Modu Aktif'
-            : (isAdmin ? 'Yerel Yönetici Modu Aktif (Burak)' : 'Öğrenci Görüntüleme Modu');
+            : (isAdmin ? 'Yerel Yönetici Modu Aktif (Duygu)' : 'Öğrenci Görüntüleme Modu');
         }
         if (topAdminBtn) {
           topAdminBtn.textContent = isAdmin ? 'Yönetim Paneli' : 'Yönetici Girişi';
@@ -2723,7 +2723,7 @@
             '<div class="notice ' + (state.isCloudAdmin ? 'notice-admin' : 'notice-warn') + '" style="margin-bottom:18px;">' +
             (state.isCloudAdmin
               ? 'Bulut senkronizasyonu aktif: <strong>' + escapeHtml(state.cloudUser ? state.cloudUser.email : 'Yönetici') + '</strong>'
-              : 'Yerel oturum açık (<strong>Burak Turgut</strong>). Değişikliklerin tüm öğrencilerde canlı görünmesi için Google ile yönetici girişi yapın.') +
+              : 'Yerel oturum açık (<strong>Duygu Gözütok</strong>). Değişikliklerin tüm öğrencilerde canlı görünmesi için Google ile yönetici girişi yapın.') +
             '</div>' +
             '<div class="admin-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">' +
             '<div>' +
@@ -3182,7 +3182,7 @@
           var jsonUrl = URL.createObjectURL(jsonBlob);
           var a = document.createElement('a');
           a.href = jsonUrl;
-          a.download = 'burak-turgut-portal-yedek.json';
+          a.download = 'duygu-gozutok-portal-yedek.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -3236,7 +3236,7 @@
             state.loginError = '';
             safeWriteStorage(ADMIN_SESSION_KEY, '1');
             renderMain();
-            showToast('Hoş geldiniz, Burak Öğretmenim.');
+            showToast('Hoş geldiniz, Duygu Öğretmenim.');
           } else {
             state.loginError = 'Kullanıcı adı veya şifre hatalı. Lütfen tekrar deneyin.';
             renderMain();
